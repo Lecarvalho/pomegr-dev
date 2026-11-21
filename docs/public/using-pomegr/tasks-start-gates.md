@@ -5,8 +5,8 @@ description: "The checks Pomegr makes before it starts a task's session, and how
 
 # Start gates and schedules
 
-Before every start, manual or queued, Pomegr judges four start gates from facts it has
-already observed. A schedule holds a queued start until a time you choose. For the main
+Before every start, Pomegr judges start gates from facts it has already observed.
+Capacity holds only queued starts and Aril's own starts. A schedule holds a queued start until a time you choose. For the main
 path, see [Tasks](tasks.md).
 
 ## Start gates
@@ -21,24 +21,26 @@ a failed gate.
 | Gate | A start proceeds only when |
 | --- | --- |
 | **Earlier task finished** | No task runs outside this task's own parallel group. Holds only the queue: **Start session** starts a task whatever is running. |
-| **Claude Code capacity** and **Codex capacity** | The provider is below the threshold for its five-hour window, or its weekly window for weekly-only Codex accounts. |
-| **Provider status** | The provider's public status shows no incident. |
+| **Claude Code capacity** and **Codex capacity** | The provider is below the threshold for its five-hour window, or its weekly window for weekly-only Codex accounts. Holds only the queue and Aril: **Start session** starts a task whatever its provider's usage. |
+| **Provider status** | The provider's public status reports no incident in what coding sessions use. An incident only in other parts of the service, such as claude.ai or Codex Web, shows as **Incident not affecting sessions** and holds nothing. An incident that names no part of the service holds. |
 | **Working tree** | Pomegr can read the repository's working tree. Uncommitted changes do not hold a start. |
 
 - **Threshold.** It is 70, 85, or 95 percent, with 85 as the default, and applies to
-  one repository. It uses the five-hour window. Codex accounts with only a weekly limit
+  one project. It uses the five-hour window. Codex accounts with only a weekly limit
   use their seven-day window instead. When both windows exist, the seven-day reading is
   informational.
 - **Account-wide readings.** The readings are the
   [usage limits](../concepts/usage-limits.md) Pomegr already shows, so they cover your
-  whole account. Public status does not prove that an incident affects you.
+  whole account. Public status does not prove that an incident affects you. Pomegr does not
+  show the status as a cause of a hold.
 - **Working tree.** The gate reads the repository itself. When the repository has
   uncommitted changes, the task starts in its own worktree instead (see
-  [Where a task starts](#where-a-task-starts)).
+  [Where a task starts](#where-a-task-starts)). A [folder with no Git](repositories.md#a-folder-with-no-git)
+  has no working tree: this row is not drawn, and nothing holds a start for it.
 - **A held queued task** changes nothing: it waits, the queue stays on, and Pomegr
   judges again at the next check.
 - **A held manual start** says which gates hold it, for example "This task is held:
-  Claude Code usage is not known yet."
+  Claude Code status is not known yet." Usage never holds a start you make.
 
 An unknown working tree means its Git check is pending or unavailable. It never means the tree is clean.
 Keep the board open, wait 15 seconds, then select **Start session** again in the task window or Aril's proposal.
@@ -61,9 +63,33 @@ Pomegr picks the folder of every start itself. It does not ask you.
 - **A task with a worktree** from an earlier start runs there again.
 - **If the checkout fails,** for example because another worktree has the default branch
   checked out, the task starts in its own worktree.
-- **A review or a sent-back builder** that would run in the repository waits while another
-  session works there. A manual review says "Another session is working in this
-  repository's folder. Try again after it ends."
+- **In a folder with no Git.** The task starts in the folder itself and never in a worktree.
+  It waits while another session works there: a manual start says "Another session is working in this
+  project's folder. Try again after it ends."
+- **A review** runs only in a folder at the pull request's latest commit. It runs in the task's worktree
+  when that is at the commit, else in the project folder when it is at the commit and no other session
+  works there. Pomegr never switches, moves, or resets either of them to make it so.
+- **Otherwise the review gets its own review worktree,** `.pomegr/worktrees/<task ID>-review`, checked
+  out at exactly that commit with no branch. You do nothing: this covers a builder with commits it did not
+  push, a push from elsewhere, and a task worktree that has the branch at another commit.
+- **When your copy lacks that commit,** Pomegr first fetches the pull request's branch, and only that
+  branch, from the remote your repository already uses for it (else `origin`). The fetch never asks
+  for a password. If it fails, for example offline, the review waits and Pomegr tries again by itself.
+- **The review worktree** is reused for the next review at the same commit and replaced at a newer one.
+  Pomegr removes it when the task is done or deleted, even when you keep the task's worktree. It never
+  removes it while a review runs there, or when it holds changes.
+- **If no folder fits,** the review waits. When another session in the project folder is all that stops it,
+  a manual review says "Another session is working in this project's folder. Try again after it ends."
+  So it does when Pomegr does not know the pull request's latest commit or the project is a folder with
+  no Git: no commit is compared then. Otherwise a manual review says "The task's folder is not at the pull
+  request's latest commit." This is now rare: the commit cannot be fetched, or the review worktree is at
+  another commit and cannot be replaced yet.
+- **A sent-back builder** that ran in the project folder does not wait for another session there.
+  Pomegr makes the task's own worktree on the builder's branch and continues the same session in it.
+  The task log says **Builder continued in the task's own worktree**.
+- **If Pomegr cannot make that worktree,** for example because the project folder still has the
+  builder's branch checked out, the builder waits, however long. The task stays **In progress**, and becomes **Stalled**
+  once Pomegr reads the builder's session as ended. **Requeue** then sends the findings on.
 
 ## Runs after
 

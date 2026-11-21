@@ -39,7 +39,7 @@ chart modes.
 
 ![The Requests chart in Fresh tokens for one Claude Code subagent, requests 63 to 101: bars are almost flat except request 93, a tall Cache write bar of about 250K tokens under a dotted marker labeled Possible full refill.](../images/cache-reuse/refill-write-spike.jpg)
 
-*A real recorded Claude Code session in the Pomegr repository. In **Fresh tokens**,
+*A real recorded Claude Code session in the Pomegr project. In **Fresh tokens**,
 which leaves out Cache read, request #93 is one tall Cache write bar under the
 dotted marker. The other bars in this agent's lane are small.*
 

@@ -43,6 +43,7 @@ function tokensMatch(actual, expected) {
 }
 
 // shared/agent-query-transport.mjs
+var AGENT_PLUGIN_VERSION_HEADER = "x-pomegr-plugin-version";
 var AGENT_QUERY_DESCRIPTOR_VERSION = 1;
 var AGENT_QUERY_DESCRIPTOR_FILENAME = "agent-query-runtime.json";
 var AGENT_QUERY_DEFAULT_ORIGIN = "http://127.0.0.1:4317";
@@ -156,6 +157,7 @@ var AGENT_TASK_ADD_PATH = "/api/agent/v1/tasks/add";
 var AGENT_TASK_BIND_PATH = "/api/agent/v1/tasks/bind";
 var AGENT_TASK_COMPLETE_PATH = "/api/agent/v1/tasks/complete";
 var AGENT_TASK_REVIEW_PATH = "/api/agent/v1/tasks/review";
+var AGENT_TASK_COMPLETE_CHECK_PATH = "/api/agent/v1/tasks/complete-check";
 var AGENT_TASK_BLOCK_PATH = "/api/agent/v1/tasks/block";
 var AGENT_TASK_REMOVE_PATH = "/api/agent/v1/tasks/remove";
 var AGENT_TASK_ASSIGN_PATH = "/api/agent/v1/tasks/assign";
@@ -163,6 +165,8 @@ var AGENT_TASK_UNASSIGN_PATH = "/api/agent/v1/tasks/unassign";
 var AGENT_TASK_UPDATE_PATH = "/api/agent/v1/tasks/update";
 var AGENT_TASK_GET_PATH = "/api/agent/v1/tasks/get";
 var AGENT_TASK_LIST_PATH = "/api/agent/v1/tasks/list";
+var AGENT_TASK_INBOX_PATH = "/api/agent/v1/tasks/inbox";
+var AGENT_TASK_REPLY_PATH = "/api/agent/v1/tasks/reply";
 var AGENT_FEATURE_GET_PATH = "/api/agent/v1/tasks/feature-get";
 var AGENT_FEATURE_CREATE_PATH = "/api/agent/v1/tasks/feature-create";
 var AGENT_FEATURE_UPDATE_PATH = "/api/agent/v1/tasks/feature-update";
@@ -171,6 +175,7 @@ var AGENT_TASK_WRITE_PATHS = Object.freeze([
   AGENT_TASK_ADD_PATH,
   AGENT_TASK_BIND_PATH,
   AGENT_TASK_COMPLETE_PATH,
+  AGENT_TASK_COMPLETE_CHECK_PATH,
   AGENT_TASK_REVIEW_PATH,
   AGENT_TASK_BLOCK_PATH,
   AGENT_TASK_REMOVE_PATH,
@@ -182,7 +187,9 @@ var AGENT_TASK_WRITE_PATHS = Object.freeze([
   AGENT_FEATURE_UPDATE_PATH,
   AGENT_FEATURE_DELETE_PATH,
   AGENT_TASK_GET_PATH,
-  AGENT_TASK_LIST_PATH
+  AGENT_TASK_LIST_PATH,
+  AGENT_TASK_INBOX_PATH,
+  AGENT_TASK_REPLY_PATH
 ]);
 var AGENT_TASK_MAX_BODY_BYTES = 16 * 1024;
 var AGENT_TASK_WRITE_TIMEOUT_MS = 1e4;
@@ -208,6 +215,7 @@ function createAgentTaskWriter({
   timeoutMs,
   maxBytes = AGENT_QUERY_MAX_RESPONSE_BYTES,
   maxBodyBytes = AGENT_TASK_MAX_BODY_BYTES,
+  pluginVersion,
   descriptorWaitMs = AGENT_QUERY_DESCRIPTOR_WAIT_MS,
   sleep,
   now
@@ -218,10 +226,11 @@ function createAgentTaskWriter({
     const origin = descriptor?.origin || AGENT_QUERY_DEFAULT_ORIGIN;
     const headers = {
       "content-type": "application/json",
-      ...descriptor?.token ? { [AGENT_QUERY_AUTH_HEADER]: descriptor.token } : {}
+      ...descriptor?.token ? { [AGENT_QUERY_AUTH_HEADER]: descriptor.token } : {},
+      ...typeof pluginVersion === "string" ? { [AGENT_PLUGIN_VERSION_HEADER]: pluginVersion } : {}
     };
     const controller = new AbortController();
-    const wait = timeoutMs ?? (pathname === AGENT_TASK_COMPLETE_PATH ? AGENT_TASK_COMPLETE_TIMEOUT_MS : AGENT_TASK_WRITE_TIMEOUT_MS);
+    const wait = timeoutMs ?? ([AGENT_TASK_COMPLETE_PATH, AGENT_TASK_COMPLETE_CHECK_PATH].includes(pathname) ? AGENT_TASK_COMPLETE_TIMEOUT_MS : AGENT_TASK_WRITE_TIMEOUT_MS);
     const timer = setTimeout(() => controller.abort(), Math.max(1, wait));
     let response;
     try {

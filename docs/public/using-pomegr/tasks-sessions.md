@@ -17,7 +17,7 @@ session linked. A scheduled task cannot start before its own time.
 1. Open a card and select **Start session**. Pomegr asks "Start task T-3?" and does
    nothing until you confirm. On a paired phone, confirm in the phone's browser; no
    click on the PC is needed.
-2. A visible terminal window opens on the computer that runs Pomegr, in the repository
+2. A visible terminal window opens on the computer that runs Pomegr, in the project's folder
    or in the task's [worktree](tasks-order.md#worktrees). It runs Claude Code or Codex
    with the model and effort you chose. The task window closes.
 3. Pomegr links the task to the session it started, by the program it launched. The card
@@ -47,13 +47,13 @@ want that.
 
 To let the agent assign its own session, ask it to assign itself to the task, for
 example "assign this session to T-12". The agent calls `assign_task`. It can assign
-itself only to a task of its own repository's board that is not **Done**.
+itself only to a task of its own project's board that is not **Done**.
 
 To assign a session yourself, in the desktop app or on a paired phone:
 
 1. Open the task.
 2. Under **Sessions**, choose a session. The list shows the ten newest sessions of the
-   repository that are not closed and not already on the task.
+   project that are not closed and not already on the task.
 3. Select **Assign session**. The session appears in the list as **Assigned**.
 
 To remove an assignment, select **Unassign** on the row of the session. You cannot
@@ -92,7 +92,7 @@ started for them. Other devices see none of it.
   to ten lines. Select **Show all** to read the rest. **Open on board** goes to the
   card. A session with no task has no **Task** tab.
 - **Feature link.** The feature name, in the header and on the **Task** tab, opens that
-  repository's board with the feature chosen in the **Feature** filter. In the desktop
+  project's board with the feature chosen in the **Feature** filter. In the desktop
   app it also opens the feature's window. On a paired device, the filter is the view of
   the feature. If the feature was deleted, the whole board opens.
 - **Events.** The **Events** list on the **Overview** tab adds a row when the agent

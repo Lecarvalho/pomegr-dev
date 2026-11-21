@@ -1,5 +1,5 @@
 {
-  "description": "Load a repository's bounded Pomegr reporting policy, supply applicable rows to declared subagents, report a delegated agent that finished without reporting, link a session that Pomegr started for a task to that task, return the session title that the agent asked for, and optionally check cached account-usage guardrails.",
+  "description": "Load a project's bounded Pomegr reporting policy, supply applicable rows to declared subagents, report a delegated agent that finished without reporting, link a session that Pomegr started for a task to that task, return the session title that the agent asked for, and optionally check cached account-usage guardrails.",
   "modules": ["./register.tsx"],
   "hooks": {
     "SessionStart": [
@@ -90,7 +90,7 @@
         ]
       },
       {
-        "matcher": "^mcp__(plugin_pomegr_pomegr|pomegr)__(add_task|get_task|list_tasks|update_task|remove_task|assign_task|unassign_task|complete_task|report_review|block_task|get_feature|create_feature|update_feature|delete_feature)$",
+        "matcher": "^mcp__(plugin_pomegr_pomegr|pomegr)__(add_task|get_task|list_tasks|update_task|remove_task|assign_task|unassign_task|complete_task|report_review|block_task|get_feature|create_feature|update_feature|delete_feature|get_task_inbox|reply_to_review)$",
         "hooks": [
           {
             "type": "command",

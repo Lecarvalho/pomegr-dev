@@ -38,7 +38,9 @@ from the folder or from recent activity.
 
 - **Provider health.** For each coding tool: a status (operational, degraded,
   outage, maintenance, or unknown), freshness, check times, and up to eight active
-  incidents with official links. It is the provider's public status page, so it can
+  incidents with official links and the components each one affects. It also says
+  whether a reported issue touches what coding sessions use, which is what holds a
+  Pomegr task start. It is the provider's public status page, so it can
   cover more than your account and lag real failures.
 - **Usage limits.** Each account window's used percentage, reset time, and
   severity, with freshness and observation times, plus an optional count of local

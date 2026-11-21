@@ -35,18 +35,18 @@ network you trust. No cloud account or phone app is needed.
 ## What a phone can do
 
 A paired phone shows the same normalized dashboard, read-only: Home, Sessions,
-Repositories, Models & delegation, Usage limits, and Settings, where
+Projects, Models & delegation, Usage limits, and Settings, where
 **Providers** and **Storage** are view-only. It cannot copy a transcript path,
 use desktop controls, sign in to a coding tool, or change sharing. The **Phone**
 section exists only in the desktop app.
 
 A paired phone can also use the [agent chat](agent-chat.md) while Aril is On. There you can apply the
 board changes that Aril proposes, and a proposal to turn the queue on or off. While Aril is Off the phone shows no chat and no message box on Home.
-The phone can always turn Aril off. Only after you allow it in the desktop app, it can also turn Aril on and change Aril's settings and each repository's memory
+The phone can always turn Aril off. Only after you allow it in the desktop app, it can also turn Aril on and change Aril's settings and each project's memory
 (see [Turn Aril on or off](agent-chat.md#turn-aril-on-or-off)).
 
 [Tasks](tasks.md) are the one thing a paired phone can change. It shows each
-repository's board with its task text, and you can create, edit, delete, move,
+project's board with its task text, and you can create, edit, delete, move,
 queue, and schedule tasks, mark a task done, requeue it, and turn the queue on or off.
 Open a task and choose **Start session**, then confirm on the phone, to launch
 it on the computer running Pomegr. The same start gates apply, and Pomegr must remain open.

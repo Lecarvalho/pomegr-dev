@@ -1,11 +1,11 @@
 ---
 title: "Tasks"
-description: "Plan work on a repository's task board, queue it, and have the Pomegr desktop app start Claude Code or Codex sessions for it."
+description: "Plan work on a project's task board, queue it, and have the Pomegr desktop app start Claude Code or Codex sessions for it."
 ---
 
 # Tasks
 
-A task board holds the work you want coding agents to do in one repository. You start
+A task board holds the work you want coding agents to do in one project. You start
 a session for a task yourself, or turn on the queue and let the desktop app start tasks
 one after another. After a start, Pomegr only
 observes the session: it never attaches to, answers, or approves anything in a
@@ -27,12 +27,20 @@ tasks-board
 Select **Tasks** in the sidebar to open the Tasks home. The header counts the tasks that
 are open, in review, and done across all your boards. **Needs you** lists the tasks that
 need review, are stalled, or are blocked by their agent. **Boards** shows one card for each
-repository that has tasks: its open features and last change, a bar that splits its tasks
+project that has tasks: its open features and last change, a bar that splits its tasks
 between Backlog, Ready, In progress, Review, and Done, the count of each, and what is moving
 now. Select **Open board** to open its board. In the desktop app and on a paired device, the
 switch on a card turns that board's queue on or off; any other browser only reads whether it
-is on. A repository with no task yet is a short row, with **+ New task** where you can
-create tasks.
+is on. An empty board is a short row with **Open board** and **+ New task**.
+
+An added project without a board shows **No board yet** and **Create board**.
+Select **Create board** to plan work without adding a task first.
+The project can be a Git repository or a plain folder, including one you added by hand.
+Create board waits until Pomegr has checked whether the project is a Git repository.
+You can also create its board from the project picker or the project's **Tasks** tab.
+Creation works in the desktop app and on a paired device allowed to change boards.
+The board stays across restarts and after you delete its last task.
+Waiting and ignored projects must be added before you create their boards.
 
 A board has five fixed columns:
 
@@ -94,7 +102,7 @@ session again, open it in the desktop app and select **Continue**.
 ### Read the task log
 
 In the desktop app or on your paired phone, select **Log** in the strip above the
-board. It lists task starts, reports, stalls, CI results, and merges, newest
+board. It lists task starts, reports, stalls, CI results, merges, and each new published GitHub release, newest
 first. The task log stays on the computer that runs Pomegr. Aril reads entries after its last answer;
 the divider shows how far it has read. Opening the log does not move that marker.
 
@@ -107,40 +115,42 @@ and adds **Rework** to the log. Causes are declarations, not automatic detection
 ### Aril settings
 
 Open **Settings** and select **Aril** to turn Aril on or off, edit memory, and see the space conversations take.
-Each repository has its own memory tab there.
+Each project has its own memory tab there.
 
-The **Memory** card has a tab for each repository: free text of at most 6,000 characters about how things are done there. Aril keeps it current
+The **Memory** card has a tab for each project: free text of at most 6,000 characters about how things are done there. Aril keeps it current
 and you can edit it; it is context and not permission (see [Aril's settings and memory](agent-chat.md#arils-settings-and-memory)).
 
-Paired devices can read the memory. To let a phone also turn Aril on and change a repository's memory and Aril's settings, turn on the small switch under Aril's switch in the desktop app.
-One switch covers every repository, and only the desktop app can change it. Settings has no card for each repository.
+Paired devices can read the memory. To let a phone also turn Aril on and change a project's memory and Aril's settings, turn on the small switch under Aril's switch in the desktop app.
+One switch covers every project, and only the desktop app can change it. Settings has no card for each project.
 
 ### Aril's settings for merging and reviewing
 
-Aril keeps a few settings for a repository. It proposes them after it reads the repository's own rules and
-GitHub settings, and you save them with **Apply changes**. In this version nothing acts on them for you:
-Pomegr merges no pull request, sends no task back, and marks no task done unless you do it.
+Aril keeps a few settings for a project. It proposes them after it reads the project's own rules and
+GitHub settings, and you save them with **Apply changes**. The merge method is not one of them: it is the
+project's own setting, which only you change in the project's **Git** tab (see [Merge method](repositories.md#merge-method)).
+Aril can review, send back, merge, and mark tasks done while Aril and the project's Autonomy are On.
+A locked agreement must allow each action, and no locked agreement in scope may forbid it.
 
-- **Merge method.** The repository default, unless you choose **Squash**, **Merge commit**, or **Rebase**.
-  If the repository allows several methods, choose one.
 - **Merge mode.** **Merge when green** merges once the review passed and the task's Complete when checks
-  hold, with any CI green. When the repository's rules block the merge, such as a required approval, it does not try and reports the refusal. **Auto-merge when green** instead waits for the repository's own rules, such as a required approval, and merges once they allow, or adds the pull request to the repository's merge queue.
+  hold, with any CI green. When the repository's rules block the merge, such as a required approval, it does not try and reports the refusal. **Auto-merge when green** instead waits for the repository's own rules, such as a required approval, and tries once they allow.
   Pomegr merges only the commit that was reviewed. It does not turn on GitHub's auto-merge, which would merge a later push with no review.
 - **Delete branch after merge.** **Repository default** leaves it to GitHub's own setting. **Delete** deletes the
   task's branch after its pull request is merged, never the default branch or a fork's branch. **Keep** deletes
   nothing.
 - **Reviewer.** The provider and model that review a task, and whether the reviewer must differ from the builder.
-- **Plans.** Markdown files in the repository that name the work to come.
-- **Guards.** How often a failed review may send one task back (3 when unset), and the provider usage percent at
-  which Aril starts nothing (the provider's own limit when unset). A task sent back stays linked to its builder's
+- **Plans.** Markdown files in the project that name the work to come.
+- **Guards.** The provider usage percent at which Aril starts nothing (the provider's own limit when unset).
+  Your agreement sets how often a failed review may send one task back. A task sent back stays linked to its builder's
   session and returns to **In progress**. Aril first sorts the review's findings. It tells the reviewer which
   findings come from this computer and not from the task, and the reviewer decides again. It sends the other findings
-  to the builder in one message, and only that message counts as one send-back. Pomegr delivers each message to the
+  to the builder in one message, and only that message counts as one send-back. When the count is used, Aril sends the builder nothing: it gives you the findings in the chat, and **Requeue**
+  sends them to the builder. Aril reads the task's inbox, so it sees each builder's reply. Pomegr delivers each message to the
   session while it runs, or continues an ended session with it. Aril's chat shows one line for each message, such as
   **Sent T-12's findings to its builder**. After the builder reports again, Aril asks the same reviewer to check
   again. When Aril does not sort a review in 10 minutes, Pomegr sends every finding to the builder once the builder's
-  session has ended. When a message cannot be delivered to the builder, the task shows **Blocked** for you, and
-  **Requeue** starts a new session with the findings.
+  session has ended. A message that cannot be delivered holds nothing: the findings wait and Pomegr tries again.
+  When the builder has ended and cannot be continued, the task becomes **Stalled** under **Needs you**, and **Requeue**
+  sends the findings on, to a new session when the builder cannot take them.
   When the same cause of such findings comes back in a project, such as a dependency that task worktrees lack, Aril
   has Pomegr write one task that proposes the fix on that project's board, with the evidence of each time, where an
   agreement allows **Write tasks**. A later time adds its evidence to that task instead of a second one.
@@ -155,7 +165,7 @@ review sessions, and a review carries a **Review** label.
   board read-only.
 - **Use Windows to start sessions.** Starting sessions works on Windows only for now.
   Elsewhere a start answers "Starting sessions is available on Windows only."
-- **Install the Pomegr plugin 0.9.0 or later in the repository.** The started session
+- **Install the Pomegr plugin 0.9.0 or later in the project.** The started session
   links to its task, and the agent reports its result, through the plugin; see
   [Reporting plugins](reporting-plugins.md#install-the-plugin).
 - **Install Claude Code or Codex** on the computer that runs Pomegr.
@@ -199,9 +209,9 @@ incident. In the desktop app you can also ask Aril to start a task; see
 In the desktop app, open a task in **Review** with a linked session and select
 **Start review**, before **Requeue task** in the footer. Confirm **Start review**
 in the native dialog to start a separate reviewer session in the task's worktree,
-or the repository folder when no task worktree is available. No worktree is created.
+or the project folder when no task worktree is available. No worktree is created.
 
-The reviewer checks the work and runs the repository's checks. It changes no code,
+The reviewer checks the work and runs the project's checks. It changes no code,
 does not move the task, and is instructed to report **pass** or **fail**. The verdict
 appears in the task modal's **Review** row, on the desktop and a paired device.
 The row reads **Review running…** until the reviewer reports, then **Passed** or
@@ -236,7 +246,7 @@ reported yet; **No verdict** means that round ended without a report.
 
 1. Open a task and select **Add to queue**. Its card moves to **Ready**, last.
 2. Turn on the **Queue** switch at the top of the board. The queue is **Off** for
-   every repository until you turn it on.
+   every project until you turn it on.
 3. The queue starts the top waiting card of **Ready**. It starts the next card when that
    task is in **Review** or **Done**.
 
@@ -248,10 +258,13 @@ wait for another, see [Parallel tasks and Runs after](tasks-order.md).
 
 ## What Pomegr does not do
 
-- It never attaches to, answers, or approves work in a running session. It ends a
-  session only when its task is done, when the session has stayed idle for two minutes
-  and its task is in **Review**, or when its task is deleted. It
-  merges no pull request, and only you mark a task Done, after its acceptance passes.
+- It never attaches to or approves work in a running session. Under an agreement, Aril
+  can send a message to a task's own builder or reviewer. Pomegr ends a session only
+  when its task is done or deleted, or when the session stays idle for two minutes
+  and its task is not **In progress**.
+  An open terminal normally keeps the session; closing it restarts the idle wait.
+  Before Aril's send-back after a failed review, the Review pass may end the builder even with its terminal open.
+  It must remain idle with no command running for two minutes, without you opening or typing into that terminal within the grace.
 - It makes no AI judgment about whether work is complete. It compares the agent's
   report with observed facts. The own condition is the agent's judgment. An unknown
   fact never passes.

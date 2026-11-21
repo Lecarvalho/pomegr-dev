@@ -21,6 +21,9 @@ import { verifyTaskBindingProof } from "../../../plugin-src/task-binding-proof.m
 import { takeTaskCallHandoff } from "../../../plugin-src/task-call-handoff.mjs";
 import { registerTaskTools, TASK_TOOL_INSTRUCTIONS } from "../../../mcp/task-tools.mjs";
 
+// The plugin's version: the server's own, and the one its task calls state to the monitor (shared/agent-query-transport.mjs). A release bumps it with plugin.json.
+const PLUGIN_VERSION = "0.9.22";
+
 const HOOK_SESSION_REF = /^claude:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
 const reportingAnnotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const titleAnnotations = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -63,7 +66,7 @@ function rejected(text) {
 
 export function buildPomegrMcpServer(options = {}) {
   const server = new McpServer(
-    { name: "pomegr", version: "0.9.21" },
+    { name: "pomegr", version: PLUGIN_VERSION },
     { instructions: "Follow .pomegr/signals.md when present. Assign a concise native session title through rename_session after the work is clear, report bounded project-specific transitions and session progress, and clear resolved state when no replacement applies. " + AGENT_QUERY_INSTRUCTIONS + " " + TASK_TOOL_INSTRUCTIONS },
   );
 
@@ -179,7 +182,7 @@ export function buildPomegrMcpServer(options = {}) {
         return null;
       }
     },
-    post: options.taskPost ?? createAgentTaskWriter({ dataRoot: taskDataRoot }),
+    post: options.taskPost ?? createAgentTaskWriter({ dataRoot: taskDataRoot, pluginVersion: PLUGIN_VERSION }),
     hookBound: true,
   });
 

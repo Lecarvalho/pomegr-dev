@@ -28,7 +28,7 @@ session starts. For the main path, see [Tasks](tasks.md).
    select **New task** under its last card. On a touch screen the action is always
    shown.
 2. Describe the work in **Task**, up to 4,000 characters. It is the only required
-   field. A card shows the first sentence of this text as its title, without its tags,
+   field. A card shows the first sentence of this text as its title, without its leading tags,
    until its session has a title. Then the card shows the session title.
 3. To show the agent a screenshot or a mock-up, paste an image into the text or select
    **Attach image**; see [Attach images](#attach-images).
@@ -117,6 +117,14 @@ with **PR open** and **Tree clean** checked.
 - **Validated with the user**, a sixth checkbox, asks the agent to validate the work
   with you before it reports. Pomegr cannot observe that, so the agent judges it. The
   task shows it as **Agent-reported**, with no pass or fail.
+- **In a folder with no Git** only **Validated with the user** and the own condition
+  apply, because the other five read Git or GitHub. A new task there starts with no
+  check, and Pomegr refuses a task that names one of the five. The form has no
+  **When done** choice and no **Also create a GitHub issue** option there either: the
+  folder has no worktree, branch, or GitHub repository.
+- **Until Git has answered for a project**, which takes moments after Pomegr starts,
+  Pomegr takes none of the five either, and the form says the task could not be saved.
+  Save it again once the project is listed.
 - **Own condition**, under the checks, is free text up to 500 characters. An empty
   field means none. The agent judges it, and Pomegr does not evaluate it.
 - A fact Pomegr has not observed is unknown, and unknown never passes.
@@ -130,29 +138,38 @@ explains the results.
 
 ## Tag a task
 
-In the desktop app or on a paired phone, the first line of **Task** is the title line.
-It uses larger type.
+A tag is a word that starts with `#` anywhere in **Task**, such as
+`#backend Fix the retry`. A card shows each tag as a small label under the title, and
+the task window shows them above it. The text keeps each `#word`.
 
-Start it with one or more words in brackets, such as `[ backend ]`. Each word turns into
-a tag label above the title line as soon as you type its closing bracket. The caret
-stays at the start of the title.
+- A tag is `#`, a letter, then letters, digits, `-`, or `_`, up to 24 characters.
+- A `#` counts only at the start of the line or after a space.
+- Tags count in the first line and in the text below it, and a task shows at most
+  eight, in the order they appear. A repeated word shows once, whatever its case.
+- `#123`, a heading such as `# Plan`, a `#` inside backticks or a fenced code block, and
+  the `#part` of a link are not tags. Words in brackets, such as `[ backend ]`, are not tags either.
+- Tags at the start of the first line are left out of the card's title. A tag later in
+  the line stays in the title.
+- Tags can sit on their own lines at the start. Every line at the start that holds only
+  tags joins the tags, and the title is the first text after them.
 
-- A tag is one word of 1 to 24 letters, digits, `.`, `_`, or `-`.
-- Spaces inside the brackets are allowed.
-- A task shows at most eight tags, and a repeated word shows once.
-- Brackets anywhere else in the text stay text.
+In the desktop app or on a paired phone, the first line of **Task** is the title line,
+in larger type. A tag at its start turns into a label above the title line as soon as
+you type the space after it, and the caret stays at the start of the title.
+
 - To remove the last tag, press **Backspace** at the very start of the title line.
-- A tag is a label for you. The task text keeps its brackets.
-- The character count, the saved text, and what the agent reads are the same as if you had typed the brackets.
-- Tags can sit on their own lines. Every line at the start that holds only tags joins the tags, and the title is the first text after them.
-- Blank lines between tags do not matter: a tag typed at the start of the title line joins the tags above it.
-- A tag needs no space after it. If text follows it right away, Pomegr adds one space.
-- A pasted line of tags that touch each other, such as `[a][b]Title`, gets the same spaces.
-- If you press **Backspace** right after typing the closing bracket, the tag becomes text again, without its last bracket, so you can correct it.
+- If you press **Backspace** right after the space that made a tag, the tag becomes
+  text again, so you can correct it.
 - A pasted line that starts with tags turns all of them into labels.
 - **Ctrl+A** (**Cmd+A** on a Mac) selects the tags too, and **Copy** includes them. **Cut**, **Delete**, or typing over that selection removes them, and **Undo** brings them back.
 - Selecting only the title line and retyping it keeps the tags.
 - A task whose text is only tags shows its tags as labels over an empty title line. A card shows the tags' text as its title.
+- The character count, the saved text, and what the agent reads are the same as what you typed.
+
+Tasks written before tags used `#` had their tags in brackets at the start. Pomegr
+rewrote those once as `#tags`: `[ backend ]` became `#backend`, and `[needs design]`
+became `#needs-design`. A bracket prefix that could not be a tag, such as `[v0.9]`,
+stayed as it was.
 
 ## Attach images
 

@@ -89,7 +89,10 @@ the repository, Pomegr removes its copy the next time the task starts or continu
   terminal, is removed about a minute after it is free.
 - The branch is deleted only with its worktree, so every commit on it is also on a
   remote or on another local branch.
-- The other worktree Pomegr removes itself is one made for a start that then failed.
+- Pomegr also removes a worktree it made for a start or a review that then failed.
+- A task's review worktree, `.pomegr/worktrees/<task ID>-review`, holds no branch and no work of
+  yours ([Where a task starts](tasks-start-gates.md#where-a-task-starts)). Pomegr removes it when the task
+  is done or deleted, even when you keep the task's own worktree.
 - A worktree that an earlier version made under the desktop app's data folder keeps
   working where it is.
 - A requeued task reuses its worktree only if Git still lists it on the task branch and

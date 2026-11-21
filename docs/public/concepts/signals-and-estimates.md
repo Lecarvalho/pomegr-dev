@@ -22,7 +22,7 @@ None of them is an AI judgment, a bill, or proof that work was good or bad.
 ## Agent-reported progress and signals
 
 Both depend on optional setup. An agent reports progress and signals through the
-[Pomegr plugin](../using-pomegr/reporting-plugins.md), under a repository policy
+[Pomegr plugin](../using-pomegr/reporting-plugins.md), under a project policy
 that chooses what to report, and progress reporting is off unless the policy
 enables it. Without a report, the
 **Agent estimate** in the summary strip shows "—" with "No estimate recorded", and
@@ -44,7 +44,7 @@ can hide it.
 
 ![The Overview Progress panel showing 100% complete, Agent-maintained estimate, high confidence, next to the Cost panel showing a Claude Code API list-rate estimate of $14.83, Estimate, not a bill.](../images/signals-and-estimates/progress-and-cost.jpg)
 
-*A real recorded Claude Code session in the Pomegr repository. The Progress
+*A real recorded Claude Code session in the Pomegr project. The Progress
 panel shows what the agent reported. The Cost panel shows Claude Code's own
 estimate, observed two days earlier.*
 

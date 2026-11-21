@@ -24,9 +24,9 @@ task, because that grouping lists only those sessions.
 A search or filter is hiding the rows, and "0 matches" appears beside the
 filters.
 
-1. Clear **Filter sessions**, and select the close button on a **Repository:**
-   or **Provider:** chip if one is shown. **View sessions** on a repository opens
-   the list with the **Repository:** chip.
+1. Clear **Filter sessions**, and select the close button on a **Project:**
+   or **Provider:** chip if one is shown. **View sessions** on a project opens
+   the list with the **Project:** chip.
 2. Select **All**. **Live** and **Needs you** list only sessions in that state.
 
 Rows return, and "0 matches" changes to a count of the sessions listed.
@@ -61,8 +61,8 @@ necessarily finish. Select **All** to find it.
 [Sessions and agents](../using-pomegr/sessions-and-agents.md#read-a-sessions-state)
 explains each state.
 
-- An **Open** session moves from **Live** to **All** five minutes after its last
-  recorded activity, and keeps its state.
+- An **Open** session stays in **Live** while Pomegr confirms that its coding tool's
+  process runs, and leaves it when the process ends.
 - For Codex, Pomegr shows unresolved work as live only while it can confirm a
   running Codex process. Without that, the session sits under **All** and its
   state can read **Unknown**: missing evidence, not proof that the work stopped

@@ -5,7 +5,7 @@ description: "Connect the GitHub CLI, promote an open GitHub issue into a task, 
 
 # GitHub issues
 
-Pomegr can turn an open GitHub issue into a task on a repository's board, and can
+Pomegr can turn an open GitHub issue into a task on a project's board, and can
 create a GitHub issue from a task. Both are copies made once, when you ask. Pomegr
 does not keep the task and the issue in sync, and GitHub is never the source of a
 task's state. It works in the Pomegr desktop app only.
@@ -21,6 +21,9 @@ task's state. It works in the Pomegr desktop app only.
 - **Use a repository on github.com.** Public and private repositories both work.
   GitHub Enterprise hosts are not supported.
 - Read [Tasks](tasks.md) first if you have not used the board.
+
+A [folder with no Git](repositories.md#a-folder-with-no-git) has no GitHub repository, so
+Pomegr reads and creates no issue for it.
 
 ## Connect GitHub
 
@@ -41,8 +44,8 @@ task's state. It works in the Pomegr desktop app only.
 3. Under **Repositories**, each repository Pomegr knows (up to 16) shows
    **Private** or **Public** and what your account can do there: **Can read
    issues**, **Can create issues**, **Issues are turned off**, or **No access**.
-   "Could not be checked." means Pomegr could not match the repository to a
-   GitHub project. A public repository lets any signed-in account create issues;
+   "Could not be checked." means Pomegr could not match the project to a
+   GitHub repository. A public repository lets any signed-in account create issues;
    a private one needs triage or write permission.
 
 The state is read when you open the section and when you select **Check again**,
@@ -50,7 +53,7 @@ not on a timer. A browser or phone shows **Desktop managed** instead.
 
 ## Promote an issue into a task
 
-1. On **Tasks**, choose the repository and select **Promote issues**. The page
+1. On **Tasks**, choose the project and select **Promote issues**. The page
    asks GitHub for the repository's open issues, up to 100 (it says "Showing the
    first 100 open issues." when there are more). Pull requests are never listed.
    **Refresh** reads again.

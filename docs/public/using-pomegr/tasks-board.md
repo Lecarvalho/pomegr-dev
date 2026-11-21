@@ -15,11 +15,14 @@ Select **Tasks** in the sidebar.
 
 - **Needs you** lists the tasks that need review, are stalled, or are blocked by their
   agent, newest first. A row opens that task's board.
-- **Boards** shows each repository with its queue, the number of tasks in each column,
-  and when a task last changed. Select a repository's name to open its board.
-- On a board, the heading is the repository's name. **Tasks** above it returns to the
-  home, and the small arrow beside the heading switches repository.
-- A repository's own **Tasks** tab links to the same board.
+- **Boards** shows each project with its queue, the number of tasks in each column,
+  and when a task last changed. Select a project's name to open its board.
+- On a board, the heading is the project's name. **Tasks** above it returns to the
+  home, and the small arrow beside the heading switches project.
+- A project's own **Tasks** tab opens the same board or offers **Create board**.
+- Without a board, select **Create board** in the compact row or the picker's **No board yet** group.
+- Creation needs the desktop app or a paired device allowed to change boards.
+- A created board stays listed with zero tasks, including after you delete its last task.
 
 ## Read a board
 
@@ -94,7 +97,7 @@ Pomegr moves a card to another column when its task changes state:
 ## Find a task
 
 Press **Ctrl K** (**⌘ K** on a Mac), or select **Search tasks** in the top bar, while
-the board is open. The search looks at the board of the repository you are on, and
+the board is open. The search looks at the board of the project you are on, and
 lists its tasks before the usual destinations.
 
 - **What it matches.** The task ID, the task text, the session title, the feature, the
@@ -116,6 +119,7 @@ lists its tasks before the usual destinations.
 | **Stalled** | The session ended without a report. | Pomegr, once the session's end is established. It leaves Stalled when that session reports or works again. |
 | **Blocked by agent** | The latest report says the agent cannot continue. A later completion changes the task to **In review**. | The agent sets the block; you resolve it. |
 | **Cut off by a restart** | A restart of the computer or of Pomegr ended the task's build or review session before it reported. | Pomegr, when it finds that session's terminal gone after a restart. It clears when the session is resumed or the task moves on. |
+| **Conflicts with its base** | The task's open pull request picked up a conflict with its base branch while it waited, for example after other merges. A blocked or stalled task keeps its state first, as in **Stalled · Conflicts with its base**. | Pomegr, when it reads the pull request. It clears when the conflict clears or a new commit is pushed. |
 | **Done** | You accepted the task. An agent's report never sets it. | You, with **Mark done** or a move to **Done**. |
 
 A task has no **Running** state. Once a session is linked to a task that has no outcome
@@ -137,10 +141,23 @@ the session once by itself, in its own folder, and asks it to check its working 
 branch, finish, and report. A session cut off a second time waits for you. Pomegr never
 resumes a session you continued yourself, or one that reported or was sent back since.
 
+**Conflicts with its base** comes from Pomegr's conflict watch. While a task waits with an
+open pull request (in review, blocked, stalled, or back in progress after a report), Pomegr
+reads whether GitHub can merge it: when the base branch moves, and every 15 minutes
+otherwise. When the pull request conflicts, the task log says so once and Aril is told. When
+the task passed review on that commit, an agreement allows **Send back**, and the task has
+send-backs left, the task goes back to its builder, who updates the branch and reports again,
+and the review then checks the new commit. Otherwise, for example for a blocked or stalled
+task, Aril tells you in the chat and says what it would do. While the builder is back at work,
+Pomegr tells Aril only once the task waits again. A task that waits for your
+validation goes back to its builder the same way. The watch uses your own GitHub CLI sign-in, and a merged or
+closed pull request ends it.
+
 ## Read a card
 
-A card shows the task ID, its feature, and its title. A tag is a word in brackets at the
-start of the task text, such as `[ backend ]`. It shows as a small label under the title.
+A card shows the task ID, its feature, and its title. A tag is a `#word` in the task
+text, such as `#backend`. It shows as a small label under the title.
+[Tag a task](tasks-create.md#tag-a-task) explains the rule.
 The card also shows the planned model and effort, and **Open session** when a session is
 linked.
 

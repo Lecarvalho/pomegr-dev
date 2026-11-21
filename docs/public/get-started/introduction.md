@@ -74,7 +74,7 @@ Pomegr project, captured on 2026-09-30.*
 
 Use **Sessions** to move between live and recorded work. **Models & delegation**
 shows which models your agents use and how work is delegated, while
-[**Repositories**](../using-pomegr/repositories.md) groups work by project. Check
+[**Projects**](../using-pomegr/repositories.md) lists each project Pomegr observed. Check
 **Usage limits** for supported account windows when that information is available.
 
 Dark mode is the default. Switch to the light theme from the **Local profile**
@@ -91,18 +91,18 @@ dashboard.
 
 ## Plan work for your agents
 
-In the desktop app, **Tasks** gives each repository a task board. A task is work you
+In the desktop app, **Tasks** gives each project a task board. A task is work you
 want a coding agent to do, and Pomegr starts a Claude Code or Codex session for it
 when you select **Start session**, or when you turn on the queue. The queue starts
 cards from the top of **Ready**, one after another. Cards in a **Parallel** group
 start together, each in a Git worktree of its own. See [Tasks](../using-pomegr/tasks.md).
 
-![The Pomegr repository's task board in dark theme, with all five lanes. The Queue switch is off. Feature chips filter the 233 tasks. Backlog holds 57 cards, including a Parallel group of two. Ready holds 3 cards that start from the top. In progress is empty. Review holds 2 cards with Session links. Done lists its 7 newest of 171 tasks.](../images/introduction/tasks-board.jpg)
+![The Pomegr project's task board in dark theme, with all five lanes. The Queue switch is off. Feature chips filter the 233 tasks. Backlog holds 57 cards, including a Parallel group of two. Ready holds 3 cards that start from the top. In progress is empty. Review holds 2 cards with Session links. Done lists its 7 newest of 171 tasks.](../images/introduction/tasks-board.jpg)
 
 *A real board from the Pomegr project, captured on 2026-11-03 with the queue off.*
 
 **Aril** is the chat panel on the right side of the window. It reads the board, the
-repository's files, and what Pomegr observed, then proposes changes, such as tasks
+project's files, and what Pomegr observed, then proposes changes, such as tasks
 cut from a feature. Nothing changes until you select **Apply changes**, and Aril
 starts a session or turns the queue on or off only through a proposal you apply. See
 [Agent chat](../using-pomegr/agent-chat.md).

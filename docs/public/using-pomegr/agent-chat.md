@@ -5,9 +5,9 @@ description: "Ask Aril, the Pomegr task-board agent, to cut work into tasks, ord
 
 # Agent chat
 
-**Aril** is the agent built into Pomegr that helps you organize a repository's task
+**Aril** is the agent built into Pomegr that helps you organize a project's task
 board. You ask in a chat panel on the right side of the window. Aril reads the board,
-the repository's files, and what Pomegr observed, then answers. Aril proposes board
+the project's files, and what Pomegr observed, then answers. Aril proposes board
 changes, and you apply them.
 
 Aril records links when the evidence shows that one task or pull request fixes earlier work, without **Apply changes**. Each link names a fixed cause, appears in the answer and task log, and changes no task. Aril weighs reworked results when choosing models and adds a memory check when a cause repeats.
@@ -34,19 +34,19 @@ may require its API key for automated use.
 - **Choose a billing route.** Subscription runs need the current Claude Code or Codex tool installed and signed in.
   Direct API runs need a provider API key and budget, but do not need the CLI.
   Subscription fallback also needs the installed, signed-in tool.
-- **Have a repository.** Aril works on one repository's board. Pomegr lists a repository
+- **Have a project.** Aril works on one project's board. Pomegr lists a project
   once it observed a session there.
 
 > **Note:** Each message starts one read-only provider run. Applying or dismissing a
 > proposal also starts a follow-up run. It can read files and Pomegr's observations.
 > It cannot write files or use your other tools and plugins.
 
-When a task's text was shortened in the board snapshot, Aril can read the whole task on demand with `get_task`. It reads only the selected repository's board, including the task's conditions and attention or block line; it changes nothing.
+When a task's text was shortened in the board snapshot, Aril can read the whole task on demand with `get_task`. It reads only the selected project's board, including the task's conditions, attention or block line, and its newest six inbox entries (reviews, builder replies, and Aril's notes); it changes nothing.
 
-Subscription runs use the coding tool's native read permissions. The tool starts in the selected repository, but permissions may allow reading files elsewhere.
+Subscription runs use the coding tool's native read permissions. The tool starts in the selected project, but permissions may allow reading files elsewhere.
 Pomegr adds no separate file filter to a subscription run. Aril remains configured without write access, and you apply its board proposals.
 A Codex subscription run needs a supported Windows sandbox: native MXC, or a provisioned elevated sandbox.
-Some read commands can still be refused by the coding tool's policy. Direct API runs use bounded repository reads without a shell. Aril reports missing evidence instead of guessing.
+Some read commands can still be refused by the coding tool's policy. Direct API runs use bounded project reads without a shell. Aril reports missing evidence instead of guessing.
 
 On large boards, Aril keeps task titles first, then details for In progress, Review, Ready, Done, and Backlog.
 Ready follows queue order; recent Done cards come first. If titles alone exceed the limit, each keeps a shortened prefix.
@@ -58,18 +58,18 @@ Aril sees board changes since its last completed answer: task starts, reports, s
 You can ask what happened while you were away. For these changes, Aril receives only task IDs, event kinds, times, and pull-request numbers.
 
 1. Select **Aril** at the bottom right. The panel opens on the right side of the window, on your
-   conversation with Aril in that repository. It lays over the page, which dims behind it. Select **Expand** to widen it over the page,
+   conversation with Aril in that project. It lays over the page, which dims behind it. Select **Expand** to widen it over the page,
    and **Dock** to bring it back. Select the dimmed page, or **Close Aril**, to close it.
-2. Choose the repository in the **Repository** menu beside the attach button when Pomegr lists more than one.
+2. Choose the project in the **Project** menu beside the attach button when Pomegr lists more than one.
 3. Choose the **Model** and the **Effort** beside the send button. The list shows named models, grouped
-   by provider. A repository's first message starts on the newest model Pomegr knows and on **Medium**,
+   by provider. A project's first message starts on the newest model Pomegr knows and on **Medium**,
    and later messages start on what the last one used. The selected route uses the model and the effort you chose.
 4. Type your message and press Enter. Shift+Enter starts a new line.
 5. Select **Stop** to end an answer early. The text written so far is kept.
 
 On **Home**, the message field replaces the **Aril** button. Select the field, or a chip above
 it, and the rest of Home fades out while the field moves to the middle of the page. Type and
-press Enter: Pomegr opens the expanded panel on that repository's conversation and sends your
+press Enter: Pomegr opens the expanded panel on that project's conversation and sends your
 message with the model and the effort the field showed. The chips put a question in the field
 and send nothing. Press Esc, or select outside the field while it is empty, to go back to Home.
 Close the panel to return to Home.
@@ -77,7 +77,7 @@ Close the panel to return to Home.
 Things you can ask:
 
 - "I have this feature. Create the tasks for it." Aril cuts the feature into parts and
-  proposes one feature with its tasks in the order they should start. If the repository has an `acos` skill,
+  proposes one feature with its tasks in the order they should start. If the project has an `acos` skill,
   Aril uses its sizing rules for the cut.
 - "Create this task", "Update T-12", or "Remove T-12".
 - "Add a task for this under T-12." Aril proposes the new task with its place, so one
@@ -123,9 +123,9 @@ and the session that runs the task gets the image. A task holds up to four image
 
 **Close Aril** closes the panel and keeps the conversation. Each message shows the time it was sent.
 
-## One conversation for each repository
+## One conversation for each project
 
-Each repository has one continuous conversation with Aril. There is no list of conversations to
+Each project has one continuous conversation with Aril. There is no list of conversations to
 choose from, and no button to start a new one: you keep writing in the same place, and Aril keeps
 the context of what you said before.
 
@@ -142,7 +142,7 @@ the context of what you said before.
 When the conversation gets longer than what Aril can read at once, Pomegr summarizes the older part
 in the background and gives Aril the summary with the newest messages. A quiet line, "Earlier
 messages summarized for Aril", shows where. Nothing is removed: you can still read and search
-every message, and your settings and repository memory are not part of the summary. The summary
+every message, and your settings and project memory are not part of the summary. The summary
 keeps what Aril concluded (decisions, your preferences, open questions, what became of its
 proposals), so Aril can lose a detail that was only in a file it read. If you send a message while
 Pomegr is summarizing, Pomegr stops the summary and tries again after Aril's next answer.
@@ -297,7 +297,7 @@ start proposal for that task. A start is always a proposal of its own.
 | Result | What it means |
 | --- | --- |
 | **Session started in a new terminal window.** | Pomegr opened the session. The task links to it when the plugin in that session reports in. |
-| **Not started.** and a reason | Nothing was started. A held start names what holds it, such as usage above the threshold or uncommitted changes. |
+| **Not started.** and a reason | Nothing was started. A held start names what holds it, such as a provider incident or a working tree Pomegr cannot read yet. |
 
 A proposal that did not start stays open. Select **Start session** again when the
 reason is gone. Pomegr never tries again by itself, and a proposal that started a
@@ -313,7 +313,7 @@ session cannot start a second one.
 
 ## Turn the queue on or off from the chat
 
-Ask Aril to turn this repository's queue on or off, for example "turn the queue on".
+Ask Aril to turn this project's queue on or off, for example "turn the queue on".
 Aril answers with a queue proposal that names the state you asked for. A queue change is
 always a proposal of its own.
 
@@ -378,53 +378,53 @@ The first thing in the **Aril** section of Settings is one switch.
 - **Off means no Aril at all.** It takes effect at once, in the desktop app and on a paired phone. The chat panel, the **Aril** button, and the expanded Aril page are gone, and Home has no message box and no suggestions: the rest of Home is as it was. A link to the chat opens Home instead. Nothing is drawn before Pomegr knows whether Aril is On, so the chat never shows up and then goes away.
 - **What Aril was doing stops.** An answer that Aril was writing is stopped, as if you had selected **Stop**, and it shows as stopped. Pomegr starts no provider run for Aril, and it refuses a message, a proposal's **Apply changes** or **Dismiss**, and an image for Aril while Aril is Off. A session that is already running goes on.
 - **Your conversations are kept.** Turning Aril off deletes nothing. When you turn it on again, the conversations are there as you left them. Aril saves nothing to memory while it is Off.
-- **Settings turns read only.** Everything under the switch in **Settings**, under **Aril**, is gray and read only while Aril is Off: your memory and each repository's, the conversation space and its limit, billing, and the effort routing. Pomegr refuses those changes too, and any change to Aril's settings, on the computer and from a paired phone. A notice says so. Turn Aril on to change them. Pomegr still flushes a conversation that passes your limit, because that is housekeeping on your own files, not something Aril does.
-- **A phone** can always turn Aril off. It can also turn Aril on, and change Aril's settings and each repository's memory, only after you allow that in the desktop app. Turn on the small switch under Aril's switch: "A paired phone can always turn Aril off. Let it also turn Aril on and change Aril's repository memory and settings." One switch covers every repository, and a phone never edits your own memory.
-- **If you allowed paired devices before.** Earlier versions had a **Paired devices** switch for each repository. If you turned it on for any repository, Pomegr turns the one switch on for you, once. You can turn it off, and Pomegr does not turn it on again.
+- **Settings turns read only.** Everything under the switch in **Settings**, under **Aril**, is gray and read only while Aril is Off: your memory and each project's, the conversation space and its limit, billing, and the effort routing. Pomegr refuses those changes too, and any change to Aril's settings, on the computer and from a paired phone. A notice says so. Turn Aril on to change them. Pomegr still flushes a conversation that passes your limit, because that is housekeeping on your own files, not something Aril does.
+- **A phone** can always turn Aril off. It can also turn Aril on, and change Aril's settings and each project's memory, only after you allow that in the desktop app. Turn on the small switch under Aril's switch: "A paired phone can always turn Aril off. Let it also turn Aril on and change Aril's project memory and settings." One switch covers every project, and a phone never edits your own memory.
+- **If you allowed paired devices before.** Earlier versions had a **Paired devices** switch for each project. If you turned it on for any project, Pomegr turns the one switch on for you, once. You can turn it off, and Pomegr does not turn it on again.
 
 ## Aril's settings and memory
 
-Ask Aril to settle this repository's merge settings or reviewer choice. Aril proposes each
+Ask Aril to settle this project's merge settings or reviewer choice. Aril proposes each
 change, and you select **Apply changes** to save it. Aril never changes settings by itself. Only
 you can allow paired devices to manage these settings, with the switch under Aril's switch in the desktop app. They are in the
 **Aril** section of Settings (see [Aril settings](tasks.md#aril-settings)).
 
 Aril does not ask again what a setting or the memory already answers. It asks again when
-you say that a rule changed, or when a workflow file of the repository changed after you
+you say that a rule changed, or when a workflow file of the project changed after you
 settled the rule. These files are `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, a pull request
 template, `.pomegr/signals.md`, and the files in `.github/workflows/`. Aril reads the changed
 file, then proposes an update or asks only about what the change left unclear.
 
 ### Memory
 
-**Memory** in the **Aril** section holds what Aril should know about how you like things done. It has one tab for you, for every repository, and one for each repository. Each memory is free text of at most 6,000 characters, such as "Reply in the language I write in." Edit it in the field; it saves when you leave the field. A paired phone reads your memory and never edits it. It edits a repository's memory only when you allowed paired devices in the desktop app.
+**Memory** in the **Aril** section holds what Aril should know about how you like things done. It has one tab for you, for every project, and one for each project. Each memory is free text of at most 6,000 characters, such as "Reply in the language I write in." Edit it in the field; it saves when you leave the field. A paired phone reads your memory and never edits it. It edits a project's memory only when you allowed paired devices in the desktop app.
 
 Memory is context for Aril. It is not permission: a line in it lets Aril do nothing new.
 
-Aril keeps your memory and the repository's up to date by itself. When you settle a lasting preference in the chat, or say that a line is wrong, Aril updates the memory and tells you in one line under its answer. It saves only what you said in the chat, never text it read in a file, a task, or a pull request, and only while Aril is **On**. Under the field, Settings says who changed the memory last and when. **Show change** shows the text before the change beside the text now. Aril never changes more than 6,000 characters, and nothing you edit stays hidden from you. Edit or empty the text at any time.
+Aril keeps your memory and the project's up to date by itself. When you settle a lasting preference in the chat, or say that a line is wrong, Aril updates the memory and tells you in one line under its answer. It saves only what you said in the chat, never text it read in a file, a task, or a pull request, and only while Aril is **On**. Under the field, Settings says who changed the memory last and when. **Show change** shows the text before the change beside the text now. Aril never changes more than 6,000 characters, and nothing you edit stays hidden from you. Edit or empty the text at any time.
 
 Do not keep secrets in a memory.
 
 ### Free space from a thread
 
-A repository's conversation grows with use. **Conversation space** in the **Aril** section of Settings, in the desktop app, shows what each repository's conversation takes on disk, with its images, as a bar against a limit, and its number of messages. The bar turns coral at 80% of the limit.
+A project's conversation grows with use. **Conversation space** in the **Aril** section of Settings, in the desktop app, shows what each project's conversation takes on disk, with its images, as a bar against a limit, and its number of messages. The bar turns coral at 80% of the limit.
 
-**Flush oldest at** sets the size at which Pomegr flushes a conversation by itself: 2 MB, 5 MB, 10 MB, 25 MB, or **Never**. The default is 5 MB. When a conversation passes it and Aril is not answering or summarizing in that repository, Pomegr removes its oldest messages and their images until it is at 75% of the limit. It keeps the newest message and its summary of the conversation. **Messages that no summary covers yet are gone when they are removed**, so choose **Never** if you want to keep every message.
+**Flush oldest at** sets the size at which Pomegr flushes a conversation by itself: 2 MB, 5 MB, 10 MB, 25 MB, or **Never**. The default is 5 MB. When a conversation passes it and Aril is not answering or summarizing in that project, Pomegr removes its oldest messages and their images until it is at 75% of the limit. It keeps the newest message and its summary of the conversation. **Messages that no summary covers yet are gone when they are removed**, so choose **Never** if you want to keep every message.
 
-**Flush oldest** removes the oldest half of that repository's messages, and the images they carry, when you ask. It asks first, and tells you what it removed and how much space it freed. Aril keeps its summary of the conversation and the newest half. Pomegr will not flush a conversation while Aril is answering in that repository, and no phone can flush or change the limit.
+**Flush oldest** removes the oldest half of that project's messages, and the images they carry, when you ask. It asks first, and tells you what it removed and how much space it freed. Aril keeps its summary of the conversation and the newest half. Pomegr will not flush a conversation while Aril is answering in that project, and no phone can flush or change the limit.
 
-Settings and repository memory are sent with each chat prompt to your chosen provider, and so is your own memory.
+Settings and project memory are sent with each chat prompt to your chosen provider, and so is your own memory.
 
 ## Understand what is kept and sent
 
 - **Kept on this computer.** Pomegr saves your conversation with Aril in its private data folder,
   in parts of up to 200 messages, with the images you sent and, once a long conversation is summarized, its
   summary. The summary never leaves your computer except in the prompts to your provider, and no
-  phone or browser receives its text. A repository has no limit of
+  phone or browser receives its text. A project has no limit of
   parts. An image that Aril puts on a task is a copy of the image. The search and the older
   pages are answered from these files on your computer.
 - **Sent to the provider.** Each message sends the summary of the older messages, when there is one,
-  the newest earlier messages of the repository's conversation (as many as fit in 24,000 characters)
+  the newest earlier messages of the project's conversation (as many as fit in 24,000 characters)
   and the board to the
   provider you chose, through your signed-in coding tool or, when selected, its direct API. The search sends nothing. After an answer, Pomegr may also run your provider once, read-only and told to use no
   tool, to write or update the summary of a long conversation. It sends only the older messages and the
@@ -434,11 +434,11 @@ Settings and repository memory are sent with each chat prompt to your chosen pro
   the same, with your agreements, the task log, and the events. The board includes the text of your
   tasks. Aril may also send file content and session evidence that it reads. The images
   you sent in the conversation go to the provider too, and the prompt names the folder
-  where Pomegr keeps them. Repository settings include the selected merge method, merge mode, and branch deletion choice. Aril also gets the repository's GitHub merge
+  where Pomegr keeps them. Project settings include the merge mode and branch deletion choice, and the project's merge method, which Aril reads and cannot change. Aril also gets the repository's GitHub merge
   settings (whether squash, merge commit, rebase, auto-merge, and delete-branch-on-merge are on) and its default branch name.
   It gets the names and dates of the changed workflow files, but not their content, and the facts of the task worktrees that remain, but not their paths.
   Merge and branch results appear as fixed task-log labels.
-- **Your memory and the switch.** Your memory is kept in a private file on this computer, a repository's memory in Pomegr's task store, and the switch and the flush limit in files of their own. Each memory goes to the provider with each prompt, within 6,000 characters. The switch and the limit go nowhere.
+- **Your memory and the switch.** Your memory is kept in a private file on this computer, a project's memory in Pomegr's task store, and the switch and the flush limit in files of their own. Each memory goes to the provider with each prompt, within 6,000 characters. The switch and the limit go nowhere.
 - **Sent to Jev, only with your key.** If you set a Jev key, each message without an image also sends Jev your message and the last
   2,000 characters of Aril's previous answer, so it can suggest a lower effort. Nothing else goes to Jev.
 - **Not observed.** A chat run leaves no session, so it does not show in **Sessions**.
@@ -457,14 +457,23 @@ Settings and repository memory are sent with each chat prompt to your chosen pro
 | --- | --- |
 | No **Aril** button | Open the Pomegr desktop app, or pair the phone again. |
 | The tool is not installed on this computer | Install Claude Code or Codex, or choose a model of the other provider in **Model**. |
-| Aril could not finish this answer | Open the coding tool once in a terminal. Check that you are signed in and that the tool is up to date. |
+| Aril could not finish this answer, or the tool answered with an error | Open the coding tool once in a terminal. Check that you are signed in and that the tool is up to date. |
+| The tool could not be started on this computer | Check that the tool still opens in a terminal, then send again. |
+| The tool stopped because this computer ran out of memory | Close some apps, then send again. |
+| The tool closed without finishing its answer | Send again. If it keeps closing, open the tool once in a terminal. |
 | This answer took too long and was stopped | Ask a narrower question. A run may take ten minutes. |
 | Aril is already answering | Wait for the running answer, or select **Stop**. Aril answers one message at a time for the whole app. |
-| Aril could not be reached | Check that Pomegr shows **Local monitor**, then send again. |
+| Pomegr's local monitor was too busy to answer | Wait a moment, then send again. The monitor can be busy for up to a minute after Pomegr starts. |
+| Pomegr's local monitor did not answer | Check that Pomegr shows **Local monitor**, then send again. |
+| Pomegr is still reading your projects | Wait a moment after Pomegr starts, then send again. |
+| This project is no longer available in Pomegr | Add the project again in **Projects**, or choose another project. |
+| Pomegr could not save this conversation | Check that the disk has free space, then send again. |
+| The Pomegr desktop app did not answer | Open the desktop app. On a phone, check that the computer is awake. |
 | No follow-up after you applied or dismissed a proposal | Aril was answering another message, so the follow-up waits for it. If Pomegr closed meanwhile, ask Aril what happened: the result is saved. |
 | Search could not be reached | Check that Pomegr shows **Local monitor**, then type the search again. |
 | The follow-up says that Aril could not finish | The proposal's result is saved and shown on its lines. Check the coding tool as for any answer. |
-| Aril wrote a proposal that Pomegr could not read | Ask for the proposal again. Nothing was changed. A rejected follow-up proposal has no card. |
+| Pomegr refused Aril's proposal | Read the reason in the notice, then ask for the proposal again. Nothing was changed. Aril reads the same reason. A rejected follow-up proposal has no card. |
+| Aril wrote a proposal that Pomegr could not read | Ask for the proposal again. Nothing was changed. An older message shows this notice with no reason. |
 | A line says **No longer possible** or **Not found** | The board changed after Aril wrote the proposal. Ask again. |
 | A line says **Not attached.** | Read the reason on the line. A task that has started takes no image, and a task holds up to four. |
 | A line says a task was created, but its images could not be attached | Open the task and put the image in again, if the task has not started. |

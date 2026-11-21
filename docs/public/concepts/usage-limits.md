@@ -8,7 +8,7 @@ description: "Understand the provider-reported account usage windows Pomegr show
 **Usage limits** shows how much of each provider's account usage windows has been
 used and when each window resets. The provider reports these figures for the
 whole account, so they include work Pomegr never sees. Pomegr does not attribute
-usage to a session, agent, or repository, does not forecast when a window will
+usage to a session, agent, or project, does not forecast when a window will
 run out, and does not show a bill.
 
 ## Read a window

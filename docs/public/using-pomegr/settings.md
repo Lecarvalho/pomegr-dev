@@ -6,8 +6,8 @@ description: "Choose appearance, provider folders, storage limits, and display p
 # Settings
 
 **Settings** changes how Pomegr looks, which local folders it observes, and how
-long it keeps its own resource history. It never controls your coding agents;
-Pomegr stays read-only. Some sections change only in the desktop app, and a browser
+long it keeps its own resource history. Observation stays read-only. The **Aril**
+section holds the switches that let Pomegr act on tasks. Some sections change only in the desktop app, and a browser
 shows them read-only.
 
 ## Find a setting
@@ -112,6 +112,7 @@ The desktop app puts an icon in the Windows notification area. Its menu offers
   Alerts observed while disabled or quiet are not queued for later. A durable
   claim prevents normal restart replay, but a crash before Windows displays the
   toast can suppress it; the occurrence remains in the notification tray.
+- A newly discovered project can also raise a desktop notification asking whether to add or ignore it. Projects waiting after the update and projects added automatically do not raise this notification.
 - **Provider updates** and **Model news** are off by default. Turn either on
   under **Settings → Notifications** to allow supported news to use Windows
   notifications.
@@ -132,9 +133,10 @@ The desktop app puts an icon in the Windows notification area. Its menu offers
   delivery is disabled or quiet. Opening the tray marks everything it shows as
   read and clears the unread indicator on the bell. Entries that were unread
   keep a **New** mark until you close the tray. Reading does not end an active
-  Needs input condition. Read markers stay in this browser's local storage for
-  up to 30 days. The desktop app's browser read markers can reset on restart, and
-  they do not control Windows delivery.
+  Needs input condition. The desktop app keeps read markers for up to 30 days and
+  shares them with your paired devices: what you read on one is read on the other,
+  and the markers survive a restart or an update. They do not control Windows
+  delivery.
 - **Aril follow-ups** are on by default. Follow-ups that arrive in a row and
   need nothing from you are one entry in the tray, with the earlier lines folded
   under it. A follow-up that needs you is its own entry and its own Windows

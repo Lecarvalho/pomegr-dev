@@ -61,7 +61,7 @@ unavailable", or "Repository evidence is unavailable for this session."
   here**.
 - A Git or GitHub failure affects only this information.
 
-See [Repositories](../using-pomegr/repositories.md#read-a-sessions-repository-tab).
+See [Projects](../using-pomegr/repositories.md#read-a-sessions-repository-tab).
 
 ## Needs input looks stale or is missing
 

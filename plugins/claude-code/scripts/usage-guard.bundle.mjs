@@ -183,6 +183,7 @@ var AGENT_TASK_ADD_PATH = "/api/agent/v1/tasks/add";
 var AGENT_TASK_BIND_PATH = "/api/agent/v1/tasks/bind";
 var AGENT_TASK_COMPLETE_PATH = "/api/agent/v1/tasks/complete";
 var AGENT_TASK_REVIEW_PATH = "/api/agent/v1/tasks/review";
+var AGENT_TASK_COMPLETE_CHECK_PATH = "/api/agent/v1/tasks/complete-check";
 var AGENT_TASK_BLOCK_PATH = "/api/agent/v1/tasks/block";
 var AGENT_TASK_REMOVE_PATH = "/api/agent/v1/tasks/remove";
 var AGENT_TASK_ASSIGN_PATH = "/api/agent/v1/tasks/assign";
@@ -190,6 +191,8 @@ var AGENT_TASK_UNASSIGN_PATH = "/api/agent/v1/tasks/unassign";
 var AGENT_TASK_UPDATE_PATH = "/api/agent/v1/tasks/update";
 var AGENT_TASK_GET_PATH = "/api/agent/v1/tasks/get";
 var AGENT_TASK_LIST_PATH = "/api/agent/v1/tasks/list";
+var AGENT_TASK_INBOX_PATH = "/api/agent/v1/tasks/inbox";
+var AGENT_TASK_REPLY_PATH = "/api/agent/v1/tasks/reply";
 var AGENT_FEATURE_GET_PATH = "/api/agent/v1/tasks/feature-get";
 var AGENT_FEATURE_CREATE_PATH = "/api/agent/v1/tasks/feature-create";
 var AGENT_FEATURE_UPDATE_PATH = "/api/agent/v1/tasks/feature-update";
@@ -198,6 +201,7 @@ var AGENT_TASK_WRITE_PATHS = Object.freeze([
   AGENT_TASK_ADD_PATH,
   AGENT_TASK_BIND_PATH,
   AGENT_TASK_COMPLETE_PATH,
+  AGENT_TASK_COMPLETE_CHECK_PATH,
   AGENT_TASK_REVIEW_PATH,
   AGENT_TASK_BLOCK_PATH,
   AGENT_TASK_REMOVE_PATH,
@@ -209,7 +213,9 @@ var AGENT_TASK_WRITE_PATHS = Object.freeze([
   AGENT_FEATURE_UPDATE_PATH,
   AGENT_FEATURE_DELETE_PATH,
   AGENT_TASK_GET_PATH,
-  AGENT_TASK_LIST_PATH
+  AGENT_TASK_LIST_PATH,
+  AGENT_TASK_INBOX_PATH,
+  AGENT_TASK_REPLY_PATH
 ]);
 var AGENT_TASK_MAX_BODY_BYTES = 16 * 1024;
 function defaultAgentQueryDataRoot(environment = process.env) {

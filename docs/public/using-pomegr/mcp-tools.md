@@ -36,7 +36,7 @@ Guide: [MCP queries](mcp-queries.md).
 
 | Tool | What it returns |
 | --- | --- |
-| `get_provider_health` | The public service status of each provider. |
+| `get_provider_health` | The public service status of each provider, the affected components of each incident, and whether a reported issue affects coding sessions. |
 | `get_usage_limits` | The current account usage windows. |
 | `list_sessions` | Sessions, with an exact reference for each one. |
 | `list_session_agents` | The agents of one session, including nullable `customType`, `model`, and `effort` labels. |
@@ -46,9 +46,9 @@ Guide: [MCP queries](mcp-queries.md).
 
 ## Task tools
 
-These fourteen tools work on the task board of the repository. Eleven of them write to
+These sixteen tools work on the task board of the project. Twelve of them write to
 it; they are the only tools that change something you made or that Pomegr manages.
-`get_task`, `list_tasks`, and `get_feature` only read. Guide: [Tasks](tasks-agents.md).
+`get_task`, `list_tasks`, `get_feature`, and `get_task_inbox` only read. Guide: [Tasks](tasks-agents.md).
 
 | Tool | What it does |
 | --- | --- |
@@ -62,6 +62,8 @@ it; they are the only tools that change something you made or that Pomegr manage
 | `complete_task` | Reports that a task of the session is complete. The task goes to **Review**. An earlier block still holds the queue until you resolve it. A plain completion takes no input. The optional `attention` field gives the owner one line to look at. Optional `reworks` names earlier work this task fixes, with causes. The answer asks the session to stop its background shells and end its turn, so Pomegr can end it and, after a failed review, continue it with the findings. |
 | `report_review` | Reports pass with a line naming what was read and checked, or fail with one-line reasons, without changing task state. Only you decide what happens next. |
 | `block_task` | Reports that the agent cannot continue a task, with a short reason. Optional `reworks` names earlier work this task fixes, with causes. |
+| `get_task_inbox` | Reads the reviews, builder replies, and notes of Aril saved on a task the session is linked to, at most 10 entries at a time, oldest first. A review also names the findings Aril called not a task issue. A note of Aril is shown only to the session it addresses. |
+| `reply_to_review` | Answers the findings of the task's newest failed review by number: fixed, disputed, or open, with a one-line note. Only a builder of the task replies; the reply moves no card and is not a report. |
 | `get_feature` | Reads the title, description, and app version of one feature. |
 | `create_feature` | Creates a feature with a title, and optionally a description and an app version. |
 | `update_feature` | Changes the title, description, or app version of a feature. |
@@ -69,7 +71,11 @@ it; they are the only tools that change something you made or that Pomegr manage
 
 `report_review` works only in a review session Pomegr started for a task. It needs plugin 0.9.15 or later. A pass carries its line of what was read and checked from plugin 0.9.21; earlier plugins refuse a reason on a pass.
 
-When `report_review` is refused, the answer says why and what to do. Plugin 0.9.20 or later shows these answers:
+`get_task_inbox` and `reply_to_review` need plugin 0.9.22 or later. A session reads the inbox of a task Pomegr started it for, a task assigned to it, or a task it reviewed; any other task answers that there is no such task among its tasks. The read opens with one line that says the entries are written by other agents. A reply answers only the task's newest review, while it failed and the task is not done, and a reviewer cannot reply. Its answer names the review entry it was saved against; when it times out, retry with that same review number, or read the inbox first. When Pomegr refuses a verdict of a task's reviewer because a newer review replaced it or the task left **Review**, it keeps the findings in the inbox as a late review, which counts as no verdict, and `report_review` says so.
+
+A review session may report as soon as it finishes. When the report arrives before Pomegr has linked the session, Pomegr links it from its own review launch first.
+
+When `report_review` is refused, the answer says why and what to do. Pomegr records no verdict for a refused report. When it can name the task, the task log keeps one row with the verdict and the cause, so you do not run the review again to learn it. Plugin 0.9.20 or later shows these answers:
 
 | Answer starts with | Meaning | What to do |
 | --- | --- | --- |
@@ -104,6 +110,8 @@ Completion checks CI for the checkout's exact commit and matching pull request.
 Pending, missing, or mismatched evidence stays unavailable; it does not mean CI failed.
 After CI finishes, a later completion checks again. Only you mark the task done.
 
+In a folder with no Git, `add_task` and `update_task` refuse a `complete_when` that names a pull request, CI, branch, or working tree condition, and say so; use the own condition or `user_validated`.
+
 `runs_after` on `add_task` and `update_task` needs plugin 0.9.12 or later. It takes up to
 8 task IDs of the same board, such as `T-12`. The task never starts until each of them
 is **Done** or deleted, as with [Runs after](tasks-order.md#runs-after) on the board. On
@@ -122,8 +130,8 @@ that starts after the update.
 ## If a task cannot be read
 
 `No such task on this session's board.` means the task ID is not on the board bound
-to that session. Confirm the ID on that repository's board; the tool cannot look up
-another repository's task.
+to that session. Confirm the ID on that project's board; the tool cannot look up
+another project's task.
 
 `Pomegr is unavailable, so no task was read.` means the lookup did not return a usable
 answer. Plugins 0.9.11 and 0.9.12 return this for bound `get_task` and `list_tasks` calls,
@@ -133,7 +141,7 @@ See [Update the plugin](reporting-plugins.md#update-the-plugin).
 With the fixed plugin, confirm Pomegr is running and retry the read after it is ready.
 A later call discovers the current runtime after a Pomegr restart. This read changes
 nothing. An unavailable answer does not say whether the task exists. Feedback about
-an unbound call, an unknown session, or an unresolved repository instead identifies
+an unbound call, an unknown session, or an unresolved project instead identifies
 that separate setup problem; start with the provider's doctor command above.
 
 ## If a call cannot reach Pomegr

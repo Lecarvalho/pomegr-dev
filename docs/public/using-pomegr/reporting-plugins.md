@@ -1,12 +1,12 @@
 ---
 title: "Reporting plugins"
-description: "Install the optional Pomegr plugin for Claude Code or Codex, choose what a repository's agents report, and check the setup from Pomegr."
+description: "Install the optional Pomegr plugin for Claude Code or Codex, choose what a project's agents report, and check the setup from Pomegr."
 ---
 
 # Reporting plugins
 
 The Pomegr plugin is optional; Pomegr observes your sessions without it. With it,
-the agents in a repository can report a short status, a task outcome, and a
+the agents in a project can report a short status, a task outcome, and a
 progress estimate. They can also read Pomegr's [MCP queries](mcp-queries.md) and
 use the [task tools](tasks-agents.md#task-tools). [MCP tools](mcp-tools.md) lists
 each tool of the plugin. The plugin sends no transcript
@@ -17,7 +17,7 @@ agent-reported and can be out of date; it is never a Pomegr judgment (see
 ## Install the plugin
 
 Install it once for each coding tool, on the computer where you run it. You do not
-need a GitHub account. The desktop app can also do it from a repository's **Plugin**
+need a GitHub account. The desktop app can also do it from a project's **Plugin**
 tab (see [Check the setup in Pomegr](#check-the-setup-in-pomegr)).
 
 The plugin installs from the public repository,
@@ -71,6 +71,15 @@ claude plugin marketplace update pomegr
 claude plugin update pomegr@pomegr --scope project
 ```
 
+> **Caution:** After each update, Codex asks one time to trust the Pomegr hooks, because they
+> changed. Trust them before Pomegr starts its next Codex session. Open Codex,
+> run `/hooks`, and trust the Pomegr hooks. Until you do, each Codex session that
+> Pomegr starts for a task or for Aril's review stops at "Hooks need review" and
+> does not begin. Pomegr starts nothing beside a waiting session. A task whose
+> start or review shows no session yet is marked **No session seen yet**, and
+> when Pomegr reads the prompt on the terminal's screen, Aril's chat names it. To answer a session that is
+> already waiting, open its terminal in Pomegr and choose.
+
 ### Move an earlier installation
 
 Plugin 0.9.17 and earlier came from a repository that users can no longer read.
@@ -88,7 +97,7 @@ codex plugin add pomegr@pomegr
 ```
 
 For Claude Code, the first command also uninstalls the plugin and deletes its saved
-data. Run the last command again in each repository that used the plugin, then run
+data. Run the last command again in each project that used the plugin, then run
 `/reload-plugins`. Replace `project` with the scope you installed with:
 
 ```powershell
@@ -97,10 +106,10 @@ claude plugin marketplace add Lecarvalho/pomegr-dev
 claude plugin install pomegr@pomegr --scope project
 ```
 
-## Set up a repository
+## Set up a project
 
-Until a repository has a reporting policy, the plugin reports nothing
-project-specific. In the repository, run `/pomegr:init` in Claude Code or
+Until a project has a reporting policy, the plugin reports nothing
+project-specific. In the project, run `/pomegr:init` in Claude Code or
 `$pomegr:init` in Codex (called `init` below). The agent asks which outcomes an
 observer should notice and shows the complete policy or a diff. It writes `.pomegr/signals.md` only after
 you confirm and never replaces an existing policy blindly. Both coding tools share
@@ -161,12 +170,12 @@ hide it.
 
 ## Check the setup in Pomegr
 
-Open **Repositories**, select a repository, and open its **Plugin** tab. Each
+Open **Projects**, select a project, and open its **Plugin** tab. Each
 coding tool has a **Pomegr plugin** row with a chip (**Enabled**, **Disabled**,
 **Not installed**, **Unable to verify**, or **Checking plugin setup**), the
 installed version and scope, and whether an update is available.
 
-![The Plugin tab for the Pomegr repository: the Claude Code and Codex plugins are each Enabled at v0.9.18, User installation, Up to date, with a Recheck button beside each.](../images/reporting-plugins/plugin-tab.jpg)
+![The Plugin tab for the Pomegr project: the Claude Code and Codex plugins are each Enabled at v0.9.18, User installation, Up to date, with a Recheck button beside each.](../images/reporting-plugins/plugin-tab.jpg)
 
 *The Pomegr project's own repository, a real development view captured on
 2026-11-03 from the Pomegr 0.10.0 desktop app. Both plugins were current, so the
@@ -174,7 +183,7 @@ image shows no **Update plugin** button.*
 
 In the desktop app, **Recheck** reads the local records again. **Install plugin**
 and **Update plugin** appear only when Pomegr can verify the official source and
-version, and each first shows a native confirmation with the repository, coding
+version, and each first shows a native confirmation with the project, coding
 tool, scope, and versions. A browser shows **View setup instructions** instead.
 Update availability compares with the official marketplace and is cached for an
 hour. **Unable to verify** means Pomegr could not read the local records, not that
@@ -184,7 +193,7 @@ The **Reporting** tab shows the policy as **Configured**, with its version when
 Pomegr recognizes it, **Not configured**, **Invalid**, or **Unavailable**. Pomegr never creates or
 changes it; use `init` as above.
 
-![The Reporting tab for the Pomegr repository: Configured, Shared repository reporting policy, and the Set up reporting in your coding agent instructions.](../images/reporting-plugins/reporting-tab.jpg)
+![The Reporting tab for the Pomegr project: Configured, Shared repository reporting policy, and the Set up reporting in your coding agent instructions.](../images/reporting-plugins/reporting-tab.jpg)
 
 *The same real Pomegr development view. This policy shows no version number.*
 

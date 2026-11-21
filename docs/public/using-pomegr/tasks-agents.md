@@ -14,7 +14,7 @@ lists these tools with the plugin's reporting and query tools. For the main path
 
 | Tool | What it does |
 | --- | --- |
-| `add_task` | Adds a task to the board of the session's repository. A session started for a task adds to the same board, even from a task worktree. It lands in the first column, not queued. It may carry **Run on**, **Complete when**, with plugin 0.9.3 or later **Remote Control** (`remote_control`, for a Claude Code task only), the exact name of a feature that is not done, which attaches the task to it, and with plugin 0.9.12 or later **Runs after** (`runs_after`, up to 8 task IDs of the board). When the same session adds the same text to the same feature again within five minutes, it gets the task it already added instead of a second one (plugin 0.9.2 or later tells the agent when Pomegr did not answer in time, so the agent does not add the task twice). |
+| `add_task` | Adds a task to the board of the session's project. A session started for a task adds to the same board, even from a task worktree. It lands in the first column, not queued. It may carry **Run on**, **Complete when**, with plugin 0.9.3 or later **Remote Control** (`remote_control`, for a Claude Code task only), the exact name of a feature that is not done, which attaches the task to it, and with plugin 0.9.12 or later **Runs after** (`runs_after`, up to 8 task IDs of the board). When the same session adds the same text to the same feature again within five minutes, it gets the task it already added instead of a second one (plugin 0.9.2 or later tells the agent when Pomegr did not answer in time, so the agent does not add the task twice). |
 | `get_task` | Reads one task of the board by its ID: its text, column, state, feature, **Run on**, **Effort**, **Complete when**, **Runs after**, and whether `update_task` can change it. It changes nothing. It needs plugin 0.9.13 or later. See [What an agent can read](#what-an-agent-can-read). |
 | `list_tasks` | Lists the tasks of the board, Done included, in board order. It changes nothing. It needs plugin 0.9.13 or later. |
 | `update_task` | Changes a task on the board that has not started: its text, **Run on**, **Effort**, **Complete when**, or with plugin 0.9.12 or later **Runs after**. A value the agent sets replaces the stored one. It needs plugin 0.9.6 or later. See [Tasks an agent can change](#tasks-an-agent-can-change). |
@@ -24,14 +24,16 @@ lists these tools with the plugin's reporting and query tools. For the main path
 | `complete_task` | Reports the work done on the task the session was started for, or on a task it is assigned to. Pomegr then verifies the checked conditions. The task goes to **Review**, never straight to **Done**. The agent may add one line of up to 200 characters that names what needs your attention. |
 | `report_review` | Records a verdict only from a review session Pomegr started for the task. It needs plugin 0.9.15 or later. |
 | `block_task` | Reports that the agent cannot continue, with a reason of up to 200 characters. The task becomes **Blocked by agent**. |
+| `get_task_inbox` | Reads the reviews, builder replies, and notes of Aril that Pomegr saved on a task the session works on or reviewed, at most 10 at a time. A note of Aril is shown only to the session it addresses. It changes nothing. It needs plugin 0.9.22 or later. |
+| `reply_to_review` | Answers the findings of the task's newest failed review, by number: fixed, disputed, or open, with a short note. Only a builder of the task replies; the reply moves no card and is not a report. It needs plugin 0.9.22 or later. |
 | `get_feature` | Reads one feature of the board: its ID, title, description, and app version. The agent names the feature by its ID or its exact title. With no input, it reads the feature of the session's task. It changes nothing. |
 | `create_feature` | Creates a feature with a title, and optionally a description and an app version. A title that another feature has is refused. |
 | `update_feature` | Changes the title, description, or app version of a feature. A field the agent leaves out stays as it is. It changes no task. |
 | `delete_feature` | Deletes a feature that has no task. A feature that still has tasks is refused, so no task loses its feature. It cannot be undone. |
 
 The four feature tools need plugin 0.9.4 or later. They work on any feature of the
-session's board, also one that you made. In Claude Code, `get_feature`, `get_task`, and `list_tasks` need no
-approval, because they only read the session's own board. The three tools that change a
+session's board, also one that you made. In Claude Code, `get_feature`, `get_task`, `list_tasks`, and `get_task_inbox` need no
+approval, because they only read the session's own board or task. The three tools that change a
 feature ask for your approval like the other task tools.
 
 ## Approve task tool calls
@@ -102,7 +104,7 @@ Claude Code session.
 With plugin 0.9.6 or later, an agent can change a task that is already on the board,
 for example to add a finding to it. `update_task` works when all of these are true:
 
-- The task is on the board of the session's repository. It can be a task you made, a
+- The task is on the board of the session's project. It can be a task you made, a
   task from a GitHub issue, or a task any session added.
 - The task has not started: it is **Not queued**, **Queued**, or **Scheduled**, and no
   session is linked to it.

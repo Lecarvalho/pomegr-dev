@@ -73,7 +73,7 @@ within a lane.
 
 ![The Requests chart in Fresh tokens for a Claude Code session, requests 270 to 330, with one lane per subagent: green Cache write bars dominate, and the lane scales are small, from 6,000 to 15K tokens.](../images/context-and-tokens/fresh-tokens.jpg)
 
-*A real recorded Claude Code session in the Pomegr repository. In **Fresh
+*A real recorded Claude Code session in the Pomegr project. In **Fresh
 tokens**, Cache write is the largest visible part of these subagent requests.
 Uncached input and output are barely visible, and the lane scales (6,000, 15K,
 and 12K tokens) are small because cache reads are left out.*

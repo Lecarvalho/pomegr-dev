@@ -11,7 +11,7 @@ works only while Pomegr is open. For the main path, see
 
 ## Turn the queue on
 
-The queue is **Off** for every repository until you select **On** in the **Queue**
+The queue is **Off** for every project until you select **On** in the **Queue**
 switch of the Tasks header. Add a task with **Add to queue** in its task window. With
 the queue off, queued tasks start only when you start them. Turning it off never touches
 a running session. The switch stops Aril too: even when your agreement allows **Start**,
@@ -86,7 +86,8 @@ T-n**.
   link, and closes the task window.
 - **Requeue task** puts it back in the queue as **Queued** with its card last in
   **Ready**, clears its report and session link, and lets a new session report once
-  more.
+  more. A task whose latest review failed goes back to its builder instead; see
+  [Requeue after a failed review](#requeue-after-a-failed-review).
 
 A stalled task can also release the queue by itself when its session did not really end:
 the session reports complete, or Pomegr confirms that it works again. The queue then goes
@@ -106,9 +107,34 @@ task window says "The session has not reported. Mark done ends it; Requeue does 
   minutes and the task is not **In progress**, Pomegr ends it
   ([Idle sessions end](tasks.md#idle-sessions-end-unless-their-task-is-in-progress)).
 
+## Requeue after a failed review
+
+When the latest review of a task failed, **Requeue task** sends that review's findings to
+the session that built the task, so the work goes on where it stopped:
+
+- A builder that still runs gets the findings as a message. A builder that has ended is
+  continued in its own folder, with the findings as its first message.
+- When another session works in the project folder the builder ran in, Pomegr continues the
+  builder in the task's own worktree, on the builder's branch.
+- The card returns to **In progress** with the same session, and the send-back count
+  starts again.
+- If Pomegr cannot continue that session, for example because its history is gone, the
+  task goes back to the queue, and the new session gets the findings in its first message
+  and in `get_task`.
+- The task log says which way it went: **Review findings sent to its builder** or
+  **Builder could not continue: requeued for a new session**.
+- The message keeps the findings and adds one line: a session whose plugin has
+  `get_task_inbox` (0.9.22 or later) reads the whole review thread there and answers each
+  finding with `reply_to_review` before it reports.
+
+A builder that reports complete without a new commit after the failed review is refused.
+The agent is told to fix the findings, commit and push, and report again, and the task log
+shows **Report refused: no commit since the failed review**.
+
 ## Review a report
 
-Every completion needs your review, whether its conditions passed or not: only you mark a task done.
+A completion enters **Review**, whether its conditions passed or not. You can mark a task done,
+or Aril can do so under an agreement that allows it.
 A completion after a block moves the task to **Review** and retains the queue hold.
 Choose **Mark done** or **Requeue task** to resolve it.
 A task in review without an earlier block does not stop the queue. Its
@@ -144,7 +170,7 @@ one of these reasons. Fix it, then select **On** again to retry.
 | Reason | What to do |
 | --- | --- |
 | The provider's command-line tool was not found. | Install Claude Code or Codex on this computer. |
-| The Pomegr plugin is not installed in this repository, or needs an update. | Install it, or update it to 0.9.0 or later; see [Reporting plugins](reporting-plugins.md#install-the-plugin). |
+| The Pomegr plugin is not installed in this project, or needs an update. | Install it, or update it to 0.9.0 or later; see [Reporting plugins](reporting-plugins.md#install-the-plugin). |
 | Starting sessions is available on Windows only. | Start tasks from a Windows computer. |
 | Its worktree has uncommitted changes, and Pomegr never removes them. | Select **Open folder** in the banner (desktop app, Windows), commit or discard the changes there, then select **On** again. |
 | The Windows environment is too large for a session, or has a variable name a session cannot take. | Shorten or remove the variable in Windows environment variables, then select **On** again. |
@@ -153,7 +179,7 @@ one of these reasons. Fix it, then select **On** again to retry.
 
 - Without the plugin, with a plugin older than 0.9.0, or when Pomegr cannot read its
   version, a start is refused with "Install or update the Pomegr plugin in this
-  repository to start sessions."
+  project to start sessions."
 - If Pomegr cannot find the Claude Code or Codex program, a start says "The
   provider's command-line tool was not found on this computer."
 - Codex runs plugin hooks only after you trust them. Linking a session Pomegr started

@@ -16,11 +16,11 @@ not whether the work succeeded.
    header counts the **live** sessions, the sessions that **need you**, and the
    sessions **in all**.
 2. Type in **Filter sessions** to match a session title, project, or coding tool.
-   Some links open the list already filtered to one repository and add a
-   **Repository** chip; select its close button to clear it.
+   Some links open the list already filtered to one project and add a
+   **Project** chip; select its close button to clear it.
 3. Choose how the list is arranged with **Group by**. **Recent** lists the newest
-   sessions first under the day they started. **Repository** and **Provider** show
-   one group per repository or coding tool, with its newest sessions; select
+   sessions first under the day they started. **Project** and **Provider** show
+   one group per project or coding tool, with its newest sessions; select
    **Show all** in a group to list every session in it. Select a group heading
    to collapse it. **Feature** shows one group per feature, with the sessions
    Pomegr started for that feature's tasks; other sessions are not listed.
@@ -31,7 +31,7 @@ not whether the work succeeded.
    per page. When more sessions match, **Previous** and **Next** appear under the
    list. A day heading that goes on over a page break says **continued**.
 5. Read the task of a session to see what it was started for. Its ID is on the line
-   under the title, with its feature. Select the ID to open that repository's task board.
+   under the title, with its feature. Select the ID to open that project's task board.
    A session you started yourself shows no task. A tag after the title appears only for
    an outcome the session cannot show: **In review**, **Stalled**, or **Done**.
    The task and its tag are shown in the desktop app and in a browser
@@ -48,7 +48,7 @@ card with the same things.
 | Part of a row | What it shows |
 | --- | --- |
 | **Dot** | A pulsing dot means the session is live. An amber dot means it waits for you. A ring means it is not live. The [state word](#read-a-sessions-state) is the dot's text for screen readers. |
-| **Title** | The session title, with the repository, the coding tool, the task, and the latest recorded activity under it. |
+| **Title** | The session title, with the project, the coding tool, the task, and the latest recorded activity under it. |
 | **Agents** | One square for each agent, up to eight and then a `+10` for the rest, and under them words such as `1 of 3 working`. Green squares work. Grey squares do not. Hollow squares with `activity unknown` mean Pomegr does not know yet how many agents work. A session that is not live shows `3 agents` in a muted tone. |
 | **Progress** | The percentage the agent reported through the optional [Pomegr plugin](reporting-plugins.md), the confidence the agent gave, and a bar. The bar is green at 100%. **No estimate** means the agent reported none, and then there is no bar. |
 | **Context** | One number: the sum of each agent's latest [context](../concepts/context-and-tokens.md) snapshot, such as `846K across 4 agents` or `8.2M across 18 agents`. It has no bar and no limit. It is not spend. |
@@ -63,13 +63,16 @@ not zero.
 
 | State | What Pomegr observed |
 | --- | --- |
-| **In progress** | An agent is working, or recorded background work is still open. |
+| **In progress** | An agent is working, or background work is still open, such as a Claude Code background command. |
 | **Needs input** | An agent is waiting for you. This label wins even while other agents work. |
 | **Idle** | The primary agent is idle, or Pomegr detects no live session and has no confirmed closure. It does not mean the work finished or succeeded. |
 | **Open** | Pomegr confirmed the coding tool's process is present, but no work is confirmed running. |
 | **Stopped** | Codex only: the latest recorded turn failed or was interrupted. |
 | **Closed** | Claude Code only: Pomegr confirmed that the session's Claude Code process ended. It reports the closure, not that the work succeeded. After Pomegr restarts, the session can show **Idle** again until Pomegr sees new closure evidence. |
 | **Unknown** | Pomegr lacks usable evidence. It never turns silence into completion. |
+
+On Windows, Pomegr reads Claude Code's background command output only in its `claude` temp folder.
+Output under a `claude-<uid>` folder of another user ID is refused.
 
 For a few seconds after Pomegr starts, a session shows a neutral dot and **Checking**
 instead of a state, and the **live** and **needs you** counts show a dash. Pomegr is
@@ -78,8 +81,9 @@ tool cannot be checked within 30 seconds, its sessions show their last recorded 
 the title “Not confirmed since Pomegr started”, and the counts stop waiting. If the check
 completes later, the sessions take their real state.
 
-An **Open** session moves from **Live** to **All** five minutes after its last
-recorded activity, and keeps its state. A session that Pomegr no longer sees as
+An **Open** session stays in **Live** for as long as Pomegr confirms that its coding
+tool's process runs, however long it sits idle. It leaves **Live** when the process
+ends. A session that Pomegr no longer sees as
 live shows **Recorded** in its own header instead of a state.
 
 ## Inspect the agents
@@ -132,4 +136,4 @@ show. For an empty list, see [Missing sessions](../help/missing-sessions.md); fo
 an unavailable catalog, see [Connection problems](../help/connection-problems.md);
 for other missing values, see [Unavailable data](../help/unavailable-data.md).
 To compare models and delegation across sessions, open **Models & delegation**;
-for the files a session touched, see [Repositories](repositories.md).
+for the files a session touched, see [Projects](repositories.md).
