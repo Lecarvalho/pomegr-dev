@@ -21,14 +21,19 @@ a failed gate.
 | Gate | A start proceeds only when |
 | --- | --- |
 | **Earlier task finished** | No task runs outside this task's own parallel group. Holds only the queue: **Start session** starts a task whatever is running. |
-| **Claude Code capacity** and **Codex capacity** | The provider is below the threshold for its five-hour window, or its weekly window for weekly-only Codex accounts. Holds only the queue and Aril: **Start session** starts a task whatever its provider's usage. |
+| **Claude Code capacity** and **Codex capacity** | The provider is below the threshold for its five-hour window, or its weekly windows for weekly-only accounts. Holds only the queue and Aril: **Start session** starts a task whatever its provider's usage. |
 | **Provider status** | The provider's public status reports no incident in what coding sessions use. An incident only in other parts of the service, such as claude.ai or Codex Web, shows as **Incident not affecting sessions** and holds nothing. An incident that names no part of the service holds. |
 | **Working tree** | Pomegr can read the repository's working tree. Uncommitted changes do not hold a start. |
 
 - **Threshold.** It is 70, 85, or 95 percent, with 85 as the default, and applies to
-  one project. It uses the five-hour window. Codex accounts with only a weekly limit
+  one project. It uses the five-hour window. Accounts with only a weekly limit
   use their seven-day window instead. When both windows exist, the seven-day reading is
   informational.
+- **Model windows.** Claude's **Fable only** weekly window counts only Fable runs, and
+  Codex's Spark bucket only Spark runs. Each holds only a task planned on that model. Any
+  other task, including one on the default model, is held only by
+  the account-wide weekly window. Capacity shows both, such as
+  `7d all models 66% · 7d Fable 87%`. Aril's own usage limit follows the same rule.
 - **Account-wide readings.** The readings are the
   [usage limits](../concepts/usage-limits.md) Pomegr already shows, so they cover your
   whole account. Public status does not prove that an incident affects you. Pomegr does not

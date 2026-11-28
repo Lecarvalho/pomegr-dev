@@ -141,16 +141,24 @@ A locked agreement must allow each action, and no locked agreement in scope may 
 - **Plans.** Markdown files in the project that name the work to come.
 - **Guards.** The provider usage percent at which Aril starts nothing (the provider's own limit when unset).
   Your agreement sets how often a failed review may send one task back. A task sent back stays linked to its builder's
-  session and returns to **In progress**. Aril first sorts the review's findings. It tells the reviewer which
-  findings come from this computer and not from the task, and the reviewer decides again. It sends the other findings
-  to the builder in one message, and only that message counts as one send-back. When the count is used, Aril sends the builder nothing: it gives you the findings in the chat, and **Requeue**
-  sends them to the builder. Aril reads the task's inbox, so it sees each builder's reply. Pomegr delivers each message to the
-  session while it runs, or continues an ended session with it. Aril's chat shows one line for each message, such as
-  **Sent T-12's findings to its builder**. After the builder reports again, Aril asks the same reviewer to check
-  again. When Aril does not sort a review in 10 minutes, Pomegr sends every finding to the builder once the builder's
-  session has ended. A message that cannot be delivered holds nothing: the findings wait and Pomegr tries again.
+  session and returns to **In progress**. Aril first sorts the review's findings: it marks the ones that come from this
+  computer and not from the task, and may leave the builder or the reviewer a note in the task's inbox. Pomegr sends the
+  other findings to the builder, and only that counts as one send-back. When every finding is marked, Pomegr asks the
+  reviewer to decide again. When the count is used, Pomegr sends nothing by itself: Aril gives you the findings in the chat. To send them, tell Aril
+  to send them and select **Send to builder** on its proposal, or select **Requeue** on the task. **Requeue** starts the
+  count again. **Send to builder** does not, so the next failed review waits for you again. Aril reads the task's inbox, so it sees each builder's reply. Pomegr writes every message a
+  session gets, delivers it while the session runs, or continues an ended session with it. Aril's chat shows one line for each, such as
+  **Sent T-12's findings to its builder**. After the builder reports again, Pomegr asks the same reviewer to check
+  again. When Aril does not sort a review in 10 minutes, Pomegr sends every finding to the builder at once, while it
+  runs or by continuing it. A message that cannot be delivered holds nothing: the findings wait and Pomegr tries again.
   When the builder has ended and cannot be continued, the task becomes **Stalled** under **Needs you**, and **Requeue**
   sends the findings on, to a new session when the builder cannot take them.
+  A requeued task always ends in one place: its builder has the findings, or the card waits in **Ready** for a new
+  session. By itself, Pomegr gives the task to a new session only after the builder's session has ended. The queue
+  starts that session, so while the queue is off the card waits there and says so.
+  When Pomegr cannot deliver the findings to a builder that may still run, the card reads **Findings not delivered**
+  and nothing else changes. Choose **Requeue task** again to give it to a new session. If the first builder still runs,
+  the new session works beside it in the task's worktree in a Git project, and waits for the folder in a plain folder.
   When the same cause of such findings comes back in a project, such as a dependency that task worktrees lack, Aril
   has Pomegr write one task that proposes the fix on that project's board, with the evidence of each time, where an
   agreement allows **Write tasks**. A later time adds its evidence to that task instead of a second one.
@@ -229,7 +237,8 @@ You can find a review from its task, whether you or Aril started it:
 - **On the card.** A task that has had a review shows a line above its model line:
   **Review running**, **Review passed**, **Review rejected**, or **Review, no verdict**.
   After a rejected review goes back to a builder, the line reads **Fixing review findings**
-  while a session works on the task, or **Findings to fix** while the task waits to start.
+  while a builder works on the findings, **Findings to fix** while they wait for a builder, or
+  **Findings not delivered** when Pomegr could not reach the builder.
   Select it to open the newest review session.
 - **In the task window.** Under **Sessions**, each review session follows the builder
   session, newest first, with its verdict and its state. After a send-back the earlier
@@ -259,12 +268,10 @@ wait for another, see [Parallel tasks and Runs after](tasks-order.md).
 ## What Pomegr does not do
 
 - It never attaches to or approves work in a running session. Under an agreement, Aril
-  can send a message to a task's own builder or reviewer. Pomegr ends a session only
+  has Pomegr send its fixed message to a task's own builder or reviewer. Pomegr ends a session only
   when its task is done or deleted, or when the session stays idle for two minutes
   and its task is not **In progress**.
-  An open terminal normally keeps the session; closing it restarts the idle wait.
-  Before Aril's send-back after a failed review, the Review pass may end the builder even with its terminal open.
-  It must remain idle with no command running for two minutes, without you opening or typing into that terminal within the grace.
+  An open terminal keeps the session; closing it restarts the idle wait.
 - It makes no AI judgment about whether work is complete. It compares the agent's
   report with observed facts. The own condition is the agent's judgment. An unknown
   fact never passes.

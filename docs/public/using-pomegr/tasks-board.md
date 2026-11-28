@@ -170,7 +170,7 @@ linked.
 
 ## Board limits
 
-A board holds up to 500 tasks and 50 features. A feature title is up to 80 characters,
+A board holds up to 2000 tasks and 50 features. A feature title is up to 80 characters,
 its description up to 2,000, and its app version up to 40.
 
 A board you made before the columns were fixed keeps every task. A column you moved

@@ -17,6 +17,9 @@ So a waiting project shows an approximate count: **A few sessions** for 1 to 9, 
 sessions** to the nearest ten, and from 100 to the nearest fifty. After **Add**, its card shows
 the real count. A waiting project whose folder no longer exists shows **Folder gone**.
 
+In the desktop app, a waiting project also shows its folder path, so that you can tell what
+you add or ignore. A browser and a paired phone show no path.
+
 Folders with the same name appear as one row with a count, for example **repo** with
 **214 folders**. **Ignore 214** or **Add 214** answers all of them at once, and **Show each
 folder** lists them so that you can answer one alone. **Ignore all** and **Add all** under the

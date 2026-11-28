@@ -30101,6 +30101,8 @@ var ARIL_MESSAGE_PATHS = Object.freeze(["messaged", "queued", "resumed", "held"]
 var ARIL_MESSAGE_PURPOSES = Object.freeze(["findings", "noise", "recheck"]);
 var ARIL_MESSAGE_PURPOSE_ROLE = Object.freeze({ findings: "builder", noise: "reviewer", recheck: "reviewer" });
 var ARIL_MESSAGE_MAX = 2e3;
+var ARIL_MESSAGE_TYPED_SENDER = "Pomegr (not the user):";
+var ARIL_MESSAGE_CODEX_MAX = ARIL_MESSAGE_MAX - ARIL_MESSAGE_TYPED_SENDER.length - 1;
 var FORBIDDEN = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\p{Zl}\p{Zp}]/u;
 function isArilMessageText(value) {
   return typeof value === "string" && value.length > 0 && value.length <= ARIL_MESSAGE_MAX && value.trim().length > 0 && !FORBIDDEN.test(value) && !value.trimStart().startsWith("-");

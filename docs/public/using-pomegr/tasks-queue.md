@@ -113,7 +113,10 @@ When the latest review of a task failed, **Requeue task** sends that review's fi
 the session that built the task, so the work goes on where it stopped:
 
 - A builder that still runs gets the findings as a message. A builder that has ended is
-  continued in its own folder, with the findings as its first message.
+  continued in its own folder, and then gets the findings as a message from Pomegr.
+- A Codex builder shows that message as **Sent by Codex from task pomegr**, and gets it when
+  its current turn ends. An older Codex shows it as text that starts with
+  `Pomegr (not the user):`.
 - When another session works in the project folder the builder ran in, Pomegr continues the
   builder in the task's own worktree, on the builder's branch.
 - The card returns to **In progress** with the same session, and the send-back count

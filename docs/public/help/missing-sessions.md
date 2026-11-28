@@ -16,8 +16,9 @@ A quiet dashed line takes the place of the rows. It reads **No session matches**
 with your search, **No session is live** or **No session needs you** under those
 filters, **No sessions match** for another filter or scope, and **No sessions
 observed** when Pomegr has found no sessions. Under **Group by** **Feature**, it says
-that no live session, or no session that needs you, was started for a feature's
-task, because that grouping lists only those sessions.
+that no live session, or no session that needs you, is linked to a feature's
+task (started for it, reviewing it, or assigned to it), because that grouping lists
+only those sessions.
 
 ### No sessions match
 
@@ -63,6 +64,8 @@ explains each state.
 
 - An **Open** session stays in **Live** while Pomegr confirms that its coding tool's
   process runs, and leaves it when the process ends.
+  A Codex session also leaves it when Codex closes the session but keeps running,
+  unless one of its agents may still be working.
 - For Codex, Pomegr shows unresolved work as live only while it can confirm a
   running Codex process. Without that, the session sits under **All** and its
   state can read **Unknown**: missing evidence, not proof that the work stopped

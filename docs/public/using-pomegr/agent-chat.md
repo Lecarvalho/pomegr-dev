@@ -57,9 +57,9 @@ Aril sees how many texts were shortened and can retrieve needed full tasks with 
 Aril sees board changes since its last completed answer: task starts, reports, stalls, CI results, and merges.
 You can ask what happened while you were away. For these changes, Aril receives only task IDs, event kinds, times, and pull-request numbers.
 
-1. Select **Aril** at the bottom right. The panel opens on the right side of the window, on your
+1. Select **Aril** in the top bar, beside the notifications. On a phone it is the spark icon. The panel opens on the right side of the window, on your
    conversation with Aril in that project. It lays over the page, which dims behind it. Select **Expand** to widen it over the page,
-   and **Dock** to bring it back. Select the dimmed page, or **Close Aril**, to close it.
+   and **Dock** to bring it back. Select **Aril** again, the dimmed page, or **Close Aril**, to close it.
 2. Choose the project in the **Project** menu beside the attach button when Pomegr lists more than one.
 3. Choose the **Model** and the **Effort** beside the send button. The list shows named models, grouped
    by provider. A project's first message starts on the newest model Pomegr knows and on **Medium**,
@@ -67,7 +67,7 @@ You can ask what happened while you were away. For these changes, Aril receives 
 4. Type your message and press Enter. Shift+Enter starts a new line.
 5. Select **Stop** to end an answer early. The text written so far is kept.
 
-On **Home**, the message field replaces the **Aril** button. Select the field, or a chip above
+On **Home**, the message field is a second way in, beside the **Aril** button. Select the field, or a chip above
 it, and the rest of Home fades out while the field moves to the middle of the page. Type and
 press Enter: Pomegr opens the expanded panel on that project's conversation and sends your
 message with the model and the effort the field showed. The chips put a question in the field

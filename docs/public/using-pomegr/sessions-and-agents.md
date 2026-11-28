@@ -18,8 +18,10 @@ not whether the work succeeded.
 2. Type in **Filter sessions** to match a session title, project, or coding tool.
    Some links open the list already filtered to one project and add a
    **Project** chip; select its close button to clear it.
-3. Choose how the list is arranged with **Group by**. **Recent** lists the newest
-   sessions first under the day they started. **Project** and **Provider** show
+3. Choose how the list is arranged with **Group by**. Every list puts the
+   running sessions first, then the newest sessions first, so a session keeps its
+   place while it works. **Recent** lists them under **Running** and the day they
+   started. **Project** and **Provider** show
    one group per project or coding tool, with its newest sessions; select
    **Show all** in a group to list every session in it. Select a group heading
    to collapse it. **Feature** shows one group per feature, with the sessions
@@ -58,6 +60,55 @@ card with the same things.
 The squares show how many agents work, not what each agent does. Pomegr receives
 the count of agents and the count that work. A dash means the value is unavailable,
 not zero.
+
+## Start a new session
+
+You can start a Claude Code or Codex session from **Sessions**, in the desktop app or
+on a phone you paired. The computer that runs Pomegr must be on Windows.
+
+1. Select **New session** in the **Sessions** header, or **+** after the live sessions at the
+   top of any page. A composer opens.
+2. Write the prompt. Pomegr sends it as the first message, as you wrote it. You can
+   leave it empty and write in the session's terminal.
+3. Select **+** to attach up to 4 images: PNG, JPG, GIF, or WebP, each up to 5 MB.
+   Attached images need a prompt.
+4. Choose the project, the coding tool and model in **Run on**, and the reasoning
+   effort. They start with the same defaults as a new task.
+5. Keep **No task**, or choose a task that has not started. With a task, the session
+   gets the task's brief instead of your prompt, as **Start session** does, and the
+   task card moves to **In progress**.
+6. Select the start button. The session starts at once.
+
+The session opens in the session's **Terminal** tab and shows in the list. A session
+with no task links to no task, and Pomegr never ends it. You can assign it to a task
+later. If Pomegr cannot start it, the composer shows why, in the words **Start
+session** uses.
+
+To track the work as a task instead, select **Create a task instead**. The new task
+opens with your prompt as its text. **New task** has **Start a session instead** for
+the other way. Attached images stay behind.
+
+On a phone, a Claude Code session starts with Remote Control, so you can follow and
+answer it from the phone. You cannot answer a Codex session from the phone, so write
+everything it needs in the prompt.
+
+## Open a live session from any page
+
+A bar under the top bar shows every live session, on every page.
+
+- Each session is one chip with a dot and its title. Sessions that work or wait
+  for you come first, then idle ones. In each group, the newest start comes first.
+  A task's review session comes right after its builder when both are in the bar.
+- The dot is amber while the session waits for you, green while it works, and
+  gray while it is idle.
+- Select a chip to open the session. The desktop app opens its **Terminal** tab.
+  A browser and a paired phone open its **Overview** tab.
+- Point at a chip to read its whole title, its state, its project, its coding
+  tool, its task when it has one, and when it last changed.
+- When the sessions do not all fit, select **+n** at the end of the bar to list
+  the rest.
+
+With no live session the bar reads **No session is live.**
 
 ## Read a session's state
 

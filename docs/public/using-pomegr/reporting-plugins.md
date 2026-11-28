@@ -76,9 +76,12 @@ claude plugin update pomegr@pomegr --scope project
 > run `/hooks`, and trust the Pomegr hooks. Until you do, each Codex session that
 > Pomegr starts for a task or for Aril's review stops at "Hooks need review" and
 > does not begin. Pomegr starts nothing beside a waiting session. A task whose
-> start or review shows no session yet is marked **No session seen yet**, and
-> when Pomegr reads the prompt on the terminal's screen, Aril's chat names it. To answer a session that is
-> already waiting, open its terminal in Pomegr and choose.
+> start or review shows no session yet is marked **No session seen yet**. When
+> Pomegr reads the prompt on the terminal's screen, the card says **Confirm hooks
+> in terminal** and Aril's chat names the prompt. To answer a session
+> that is already waiting, open its terminal in Pomegr and confirm. Pomegr never
+> answers this prompt for you, so a review that starts while you are away waits
+> until you confirm.
 
 ### Move an earlier installation
 
