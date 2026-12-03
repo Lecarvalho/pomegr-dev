@@ -22,7 +22,7 @@ import { takeTaskCallHandoff } from "../../../plugin-src/task-call-handoff.mjs";
 import { registerTaskTools, TASK_TOOL_INSTRUCTIONS } from "../../../mcp/task-tools.mjs";
 
 // The plugin's version: the server's own, and the one its task calls state to the monitor (shared/agent-query-transport.mjs). A release bumps it with plugin.json.
-const PLUGIN_VERSION = "0.9.22";
+const PLUGIN_VERSION = "0.9.23";
 
 const HOOK_SESSION_REF = /^claude:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
 const reportingAnnotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };

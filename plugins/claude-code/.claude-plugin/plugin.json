@@ -1,7 +1,7 @@
 {
   "name": "pomegr",
   "displayName": "Pomegr",
-  "version": "0.9.22",
+  "version": "0.9.23",
   "description": "Configure and report bounded, project-specific coding-agent signals to the local Pomegr observer.",
   "icon": "./assets/icon.png",
   "types": "./types/index.d.ts",

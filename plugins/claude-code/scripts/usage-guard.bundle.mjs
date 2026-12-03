@@ -193,6 +193,7 @@ var AGENT_TASK_GET_PATH = "/api/agent/v1/tasks/get";
 var AGENT_TASK_LIST_PATH = "/api/agent/v1/tasks/list";
 var AGENT_TASK_INBOX_PATH = "/api/agent/v1/tasks/inbox";
 var AGENT_TASK_REPLY_PATH = "/api/agent/v1/tasks/reply";
+var AGENT_TASK_PLAN_PATH = "/api/agent/v1/tasks/plan";
 var AGENT_FEATURE_GET_PATH = "/api/agent/v1/tasks/feature-get";
 var AGENT_FEATURE_CREATE_PATH = "/api/agent/v1/tasks/feature-create";
 var AGENT_FEATURE_UPDATE_PATH = "/api/agent/v1/tasks/feature-update";
@@ -215,9 +216,11 @@ var AGENT_TASK_WRITE_PATHS = Object.freeze([
   AGENT_TASK_GET_PATH,
   AGENT_TASK_LIST_PATH,
   AGENT_TASK_INBOX_PATH,
-  AGENT_TASK_REPLY_PATH
+  AGENT_TASK_REPLY_PATH,
+  AGENT_TASK_PLAN_PATH
 ]);
 var AGENT_TASK_MAX_BODY_BYTES = 16 * 1024;
+var AGENT_TASK_PLAN_MAX_BODY_BYTES = 96 * 1024;
 function defaultAgentQueryDataRoot(environment = process.env) {
   return resolvePomegrDataRoot({ environment, homeDir: os2.homedir() });
 }

@@ -19,6 +19,7 @@ var AGENT_TOOL_OUTCOME = {
   report_review: "so no verdict was recorded",
   get_task_inbox: "so no inbox was read",
   reply_to_review: "so no reply was saved",
+  submit_plan: "so no plan was saved",
   get_feature: FEATURE_OUTCOME,
   create_feature: FEATURE_OUTCOME,
   update_feature: FEATURE_OUTCOME,
@@ -156,6 +157,7 @@ var AGENT_TASK_GET_PATH = "/api/agent/v1/tasks/get";
 var AGENT_TASK_LIST_PATH = "/api/agent/v1/tasks/list";
 var AGENT_TASK_INBOX_PATH = "/api/agent/v1/tasks/inbox";
 var AGENT_TASK_REPLY_PATH = "/api/agent/v1/tasks/reply";
+var AGENT_TASK_PLAN_PATH = "/api/agent/v1/tasks/plan";
 var AGENT_FEATURE_GET_PATH = "/api/agent/v1/tasks/feature-get";
 var AGENT_FEATURE_CREATE_PATH = "/api/agent/v1/tasks/feature-create";
 var AGENT_FEATURE_UPDATE_PATH = "/api/agent/v1/tasks/feature-update";
@@ -178,9 +180,11 @@ var AGENT_TASK_WRITE_PATHS = Object.freeze([
   AGENT_TASK_GET_PATH,
   AGENT_TASK_LIST_PATH,
   AGENT_TASK_INBOX_PATH,
-  AGENT_TASK_REPLY_PATH
+  AGENT_TASK_REPLY_PATH,
+  AGENT_TASK_PLAN_PATH
 ]);
 var AGENT_TASK_MAX_BODY_BYTES = 16 * 1024;
+var AGENT_TASK_PLAN_MAX_BODY_BYTES = 96 * 1024;
 function defaultAgentQueryDataRoot(environment = process.env) {
   return resolvePomegrDataRoot({ environment, homeDir: os2.homedir() });
 }
@@ -310,7 +314,7 @@ var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
 var TOOL2 = /^mcp__(?:plugin_pomegr_pomegr|pomegr)__(get_session_report|list_session_agents|get_agent_context|get_recent_failures)$/u;
 var REPORT_TOOL = /^mcp__(?:plugin_pomegr_pomegr|pomegr)__(complete_task|block_task)$/u;
 var REPORT_FIELDS = { complete_task: ["attention", "task_id", "reworks"], block_task: ["reason", "task_id", "reworks"] };
-var WRITE_TOOL = /^mcp__(?:plugin_pomegr_pomegr|pomegr)__(add_task|get_task|list_tasks|update_task|remove_task|assign_task|unassign_task|report_review|get_feature|create_feature|update_feature|delete_feature|get_task_inbox|reply_to_review)$/u;
+var WRITE_TOOL = /^mcp__(?:plugin_pomegr_pomegr|pomegr)__(add_task|get_task|list_tasks|update_task|remove_task|assign_task|unassign_task|report_review|get_feature|create_feature|update_feature|delete_feature|get_task_inbox|reply_to_review|submit_plan)$/u;
 var WRITE_FIELDS = {
   add_task: ["text", "provider", "model", "effort", "remote_control", "complete_when", "own_condition", "feature", "runs_after"],
   get_task: ["task_id"],
@@ -325,7 +329,8 @@ var WRITE_FIELDS = {
   update_feature: ["feature", "title", "description", "app_version"],
   delete_feature: ["feature"],
   get_task_inbox: ["task_id", "after"],
-  reply_to_review: ["answers", "review", "task_id"]
+  reply_to_review: ["answers", "review", "task_id"],
+  submit_plan: ["goal", "steps", "files", "tests", "out_of_scope", "mockup", "task_id"]
 };
 var WRITE_DENIED = Object.fromEntries(Object.entries(AGENT_TOOL_OUTCOME).map(([name, outcome]) => [name, {
   field: `${name} takes only these fields: ${WRITE_FIELDS[name].join(", ")}. This call held another field, ${outcome}. Retry once with only those fields.`,

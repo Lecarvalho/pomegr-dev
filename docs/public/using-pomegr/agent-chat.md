@@ -284,6 +284,36 @@ example "Pomegr woke Aril: CI failed on T-12." It may end with one proposal for 
   it runs, Aril cannot take a new message: send yours when the answer is in.
 - Turn the project's Autonomy off to stop them there. Events that happen while it is off do not wake Aril later.
 
+### When the same review finding keeps coming back
+
+After a review fails, Aril also looks at your project's failed reviews of the last 30 days.
+When at least three of them, on at least two tasks, have the same kind of finding, Aril can
+propose a rule that would prevent it. The **Proposed guidance** card shows:
+
+- how often the finding came back, over how many days, and each review it was in;
+- the file and the step or section the rule belongs to, and the exact lines to add;
+- what the rule costs: which sessions read that file;
+- **Aril reads this as**, which is Aril's reason for that place.
+
+Pomegr counts the reviews and checks that each review, file, and line is real. Aril decides
+which findings are the same kind, and that can be wrong: open the reviews before you add a rule.
+
+The rule can go in your project's rules file (`AGENTS.md` or `CLAUDE.md`), in a skill, or in a
+custom agent. When one place is clear, the card names it, and **Elsewhere…** shows others.
+When more than one fits, the card asks you.
+
+- **Add as task** adds the rule that the card shows as one task on your board. If something fails, choose it again:
+  it never adds a second task. Nothing starts until you queue or start the task. A
+  coding agent then makes the change, through your project's own review. Aril never edits the file.
+- **Edit wording** changes the lines before you add them.
+- **Not now** closes the card. Aril can raise it again only when a later review has the same finding.
+- **Never for this** stops this proposal in this project. To undo it, go to **Settings › Aril**
+  and select **Allow again**.
+
+Aril does this in the runs described above and when it answers your message after a failed
+review, so it also works with Autonomy off. It sends the findings of those reviews and the
+names of your rules, skill, and agent files to Aril's provider. Nothing happens while Aril is off.
+
 ## Start a session from the chat
 
 Ask Aril to start one task by its ID, for example "start T-63". Aril answers with a

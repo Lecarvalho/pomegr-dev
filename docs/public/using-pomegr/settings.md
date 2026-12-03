@@ -33,6 +33,8 @@ captured on 2026-11-03.*
 | **Data** | Shows or hides the **API list-rate estimate** under **Data display**. | Desktop app and browser |
 | **About** | Shows the version, updates, privacy notes, how to report a problem, and the license and legal documents, which open inside Pomegr. | Desktop app and browser; update controls only in the desktop app |
 
+**Agent setup**, below the sections, opens a page of its own. See [Check your agents' setup](#check-your-agents-setup).
+
 A browser on the same computer, or a [paired phone](phone-access.md), sees
 **Providers** and **Storage** without the controls that change them. Alerts and
 the other desktop controls exist only in the desktop app.
@@ -49,6 +51,39 @@ Select **Use default** to remove a saved choice or **Discard changes** to undo
 pending ones. Nothing changes until **Save and restart Pomegr**. Pomegr does not
 move files or change a running coding tool's account. A browser shows the
 effective folders as read-only text, or **Path unavailable**.
+
+## Check your agents' setup
+
+**Agent setup** lists settings in your Claude Code and Codex files that give an agent more reach than it may need.
+Fixed rules read the files, with Aril on or off. No model runs. The list is a review aid, not a guarantee that a setup is safe.
+
+1. Open **Settings**, then **Agent setup**. The findings are under **Your account** and under each project you added.
+2. Select a finding. It shows its severity, the file and the setting, why it matters, and a suggested fix.
+3. Select **Copy fix**, change the file yourself, and select **Check again**. In the desktop app, **Open file** opens the file for you.
+
+Pomegr never edits these files. A written token shows only as its name and **value hidden**.
+
+| What Pomegr looks for | Severity |
+| --- | --- |
+| Claude Code may run any shell command, or skips its permission prompts | High |
+| A Claude Code hook or an MCP server downloads a script and runs it | High |
+| Codex has no sandbox and never asks | High |
+| Codex has no sandbox, but may ask | Medium |
+| Claude Code may delete files or push code without asking | Medium |
+| Claude Code starts every MCP server that a project names | Medium |
+| A project file that Git tracks holds a written token | Medium |
+| An MCP server's address is plain `http` to another computer | Medium |
+| Claude Code accepts file edits without asking | Low |
+| A plugin comes from a Claude Code marketplace added by URL | Low |
+| Codex never asks before a command, or reaches the network from its sandbox | Low |
+
+- **Ignore** hides a finding. To show it again, open the ignored findings and select **Restore**.
+- Home shows one line under **Needs you** while a High finding is open.
+- The check reads the account files `settings.json`, the two plugin lists, and Codex's `config.toml`. In each project you
+  added, it reads `.claude/settings.json`, `.claude/settings.local.json`, `.mcp.json`, and `.codex/config.toml`. It does not read `~/.claude.json`.
+- To stop the check, turn off **Check setups**. This clears its results. Pomegr still reads some of these files to show
+  whether its own plugin is installed.
+- A [paired phone](phone-access.md) shows the findings. It can copy a fix, ignore or restore a finding, check again, and change the switch. It cannot open a file. A browser on the same computer shows the page read-only.
 
 ## Manage storage
 

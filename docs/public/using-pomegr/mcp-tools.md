@@ -46,7 +46,7 @@ Guide: [MCP queries](mcp-queries.md).
 
 ## Task tools
 
-These sixteen tools work on the task board of the project. Twelve of them write to
+These seventeen tools work on the task board of the project. Thirteen of them write to
 it; they are the only tools that change something you made or that Pomegr manages.
 `get_task`, `list_tasks`, `get_feature`, and `get_task_inbox` only read. Guide: [Tasks](tasks-agents.md).
 
@@ -62,8 +62,9 @@ it; they are the only tools that change something you made or that Pomegr manage
 | `complete_task` | Reports that a task of the session is complete. The task goes to **Review**. An earlier block still holds the queue until you resolve it. A plain completion takes no input. The optional `attention` field gives the owner one line to look at. Optional `reworks` names earlier work this task fixes, with causes. The answer asks the session to stop its background shells and end its turn, so Pomegr can end it and, after a failed review, continue it with the findings. |
 | `report_review` | Reports pass with a line naming what was read and checked, or fail with one-line reasons, without changing task state. Only you decide what happens next. |
 | `block_task` | Reports that the agent cannot continue a task, with a short reason. Optional `reworks` names earlier work this task fixes, with causes. |
-| `get_task_inbox` | Reads the reviews, builder replies, and notes of Aril saved on a task the session is linked to, at most 10 entries at a time, oldest first. A review also names the findings Aril called not a task issue. A note of Aril is shown only to the session it addresses. |
+| `get_task_inbox` | Reads the reviews, builder replies, and notes of Aril saved on a task the session is linked to, at most 10 entries at a time, oldest first. A review also names the findings Aril called not a task issue. A note of Aril is shown only to the session it addresses. From plugin 0.9.23, a builder also reads its plans and your answers to them. |
 | `reply_to_review` | Answers the findings of the task's newest failed review by number: fixed, disputed, or open, with a one-line note. Only a builder of the task replies; the reply moves no card and is not a report. |
+| `submit_plan` | Hands you the plan of a task with **Plan first** on: goal, steps, files, tests, and optionally what is out of scope, with a mockup as PNG images. Each new plan is one round, and the builder then stops. Only a builder of the task calls it, before it changes a file. |
 | `get_feature` | Reads the title, description, and app version of one feature. |
 | `create_feature` | Creates a feature with a title, and optionally a description and an app version. |
 | `update_feature` | Changes the title, description, or app version of a feature. |
@@ -72,6 +73,23 @@ it; they are the only tools that change something you made or that Pomegr manage
 `report_review` works only in a review session Pomegr started for a task. It needs plugin 0.9.15 or later. A pass carries its line of what was read and checked from plugin 0.9.21; earlier plugins refuse a reason on a pass.
 
 `get_task_inbox` and `reply_to_review` need plugin 0.9.22 or later. A session reads the inbox of a task Pomegr started it for, a task assigned to it, or a task it reviewed; any other task answers that there is no such task among its tasks. The read opens with one line that says the entries are written by other agents. A reply answers only the task's newest review, while it failed and the task is not done, and a reviewer cannot reply. Its answer names the review entry it was saved against; when it times out, retry with that same review number, or read the inbox first. When Pomegr refuses a verdict of a task's reviewer because a newer review replaced it or the task left **Review**, it keeps the findings in the inbox as a late review, which counts as no verdict, and `report_review` says so.
+
+`submit_plan` needs plugin 0.9.23 or later. Only a builder of a task with **Plan first** on uses it, before the builder changes a file.
+
+- The call sends the goal, the steps, the files, and the tests. It also sends what is out of scope, if the builder gives it. It sends no path and no file name.
+- A mockup names up to four images: `desktop-1`, `desktop-2`, `phone-1`, and `phone-2`. It needs at least one image at each width.
+- The builder saves each image as a PNG file of at most 5 MiB. The file is named `<name>.png` and goes in the folder that Pomegr names in its answer.
+- Each new plan is one round. After Pomegr saves it, the session stops. Pomegr messages the session when you approve the plan or send notes.
+- Pomegr keeps the text of each round and your notes on this computer. It keeps the images of the newest round only.
+- The board and the Tasks home show only the round and its state. You read the plan in the desktop app or on a paired device.
+- The builder's newest plan with the same images answers the round already saved, so a retry is safe. This is also true after you answer it: the answer then says that you sent notes or approved the plan.
+- After your notes, the same plan and images are not a new round. A changed plan or image is. A builder that keeps its plan says why in the plan.
+- Pomegr refuses a call when **Plan first** is off, or when the task is not in progress.
+- It also refuses a call after you approve the plan, while a plan waits for you, and while your notes are unread.
+
+From plugin 0.9.23, `get_task_inbox` shows a builder its plans and your answers. An answer is your approval, or your notes with the place you marked in each. The read says that your answer is your own decision. It still calls every other entry a claim to check. A plugin before 0.9.23 never receives these entries.
+
+`complete_task` is refused while **Plan first** is on and you have not approved a plan. The answer asks the builder to hand the plan over with `submit_plan` and to wait. The task log shows **Report refused: the plan is not approved**.
 
 A review session may report as soon as it finishes. When the report arrives before Pomegr has linked the session, Pomegr links it from its own review launch first.
 

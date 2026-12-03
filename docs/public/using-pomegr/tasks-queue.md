@@ -134,6 +134,10 @@ A builder that reports complete without a new commit after the failed review is 
 The agent is told to fix the findings, commit and push, and report again, and the task log
 shows **Report refused: no commit since the failed review**.
 
+A task with **Plan first** on is refused a completion until you approve its plan. The agent is told
+to hand the plan over with `submit_plan` (0.9.23 or later) and to wait. The task log shows
+**Report refused: the plan is not approved**.
+
 ## Review a report
 
 A completion enters **Review**, whether its conditions passed or not. You can mark a task done,

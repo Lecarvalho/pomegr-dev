@@ -45,7 +45,10 @@ board changes that Aril proposes, and a proposal to turn the queue on or off. Wh
 The phone can always turn Aril off. Only after you allow it in the desktop app, it can also turn Aril on and change Aril's settings and each project's memory
 (see [Turn Aril on or off](agent-chat.md#turn-aril-on-or-off)).
 
-[Tasks](tasks.md) are the one thing a paired phone can change. It shows each
+A paired phone shows your [Agent setup](settings.md#check-your-agents-setup) findings. It can check again, ignore or
+restore a finding, and turn the check on or off. It cannot open or change a settings file.
+
+A paired phone can also change [Tasks](tasks.md). It shows each
 project's board with its task text, and you can create, edit, delete, move,
 queue, and schedule tasks, mark a task done, requeue it, and turn the queue on or off.
 Open a task and choose **Start session**, then confirm on the phone, to launch

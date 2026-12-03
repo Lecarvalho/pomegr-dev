@@ -84,6 +84,13 @@ with no task links to no task, and Pomegr never ends it. You can assign it to a 
 later. If Pomegr cannot start it, the composer shows why, in the words **Start
 session** uses.
 
+A start needs the [Pomegr plugin](reporting-plugins.md#install-the-plugin) for the
+coding tool. If the plugin is not installed, is too old, or is turned off, the
+composer says so. The desktop app then offers **Install plugin**, **Update plugin**,
+or **Check again**. Pomegr asks you to confirm an install or an update and keeps your
+prompt. The session does not start by itself, so select the start button again. On a
+phone, the composer says what to do on the computer.
+
 To track the work as a task instead, select **Create a task instead**. The new task
 opens with your prompt as its text. **New task** has **Start a session instead** for
 the other way. Attached images stay behind.

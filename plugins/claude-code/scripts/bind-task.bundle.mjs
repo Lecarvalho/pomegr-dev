@@ -167,6 +167,7 @@ var AGENT_TASK_GET_PATH = "/api/agent/v1/tasks/get";
 var AGENT_TASK_LIST_PATH = "/api/agent/v1/tasks/list";
 var AGENT_TASK_INBOX_PATH = "/api/agent/v1/tasks/inbox";
 var AGENT_TASK_REPLY_PATH = "/api/agent/v1/tasks/reply";
+var AGENT_TASK_PLAN_PATH = "/api/agent/v1/tasks/plan";
 var AGENT_FEATURE_GET_PATH = "/api/agent/v1/tasks/feature-get";
 var AGENT_FEATURE_CREATE_PATH = "/api/agent/v1/tasks/feature-create";
 var AGENT_FEATURE_UPDATE_PATH = "/api/agent/v1/tasks/feature-update";
@@ -189,9 +190,11 @@ var AGENT_TASK_WRITE_PATHS = Object.freeze([
   AGENT_TASK_GET_PATH,
   AGENT_TASK_LIST_PATH,
   AGENT_TASK_INBOX_PATH,
-  AGENT_TASK_REPLY_PATH
+  AGENT_TASK_REPLY_PATH,
+  AGENT_TASK_PLAN_PATH
 ]);
 var AGENT_TASK_MAX_BODY_BYTES = 16 * 1024;
+var AGENT_TASK_PLAN_MAX_BODY_BYTES = 96 * 1024;
 var AGENT_TASK_WRITE_TIMEOUT_MS = 1e4;
 var AGENT_TASK_COMPLETE_TIMEOUT_MS = 25e3;
 var AGENT_TASK_UNAVAILABLE = "AGENT_QUERY_UNAVAILABLE";
@@ -261,7 +264,7 @@ function createAgentTaskWriter({
   return async (pathname, body) => {
     if (!AGENT_TASK_WRITE_PATHS.includes(pathname)) throw new Error("AGENT_QUERY_PATH_INVALID");
     const payload = JSON.stringify(body);
-    if (typeof payload !== "string" || Buffer.byteLength(payload, "utf8") > maxBodyBytes) {
+    if (typeof payload !== "string" || Buffer.byteLength(payload, "utf8") > (pathname === AGENT_TASK_PLAN_PATH ? Math.max(maxBodyBytes, AGENT_TASK_PLAN_MAX_BODY_BYTES) : maxBodyBytes)) {
       throw new Error("AGENT_QUERY_BODY_INVALID");
     }
     let state = await inspectAgentQueryDescriptor(descriptorOptions);

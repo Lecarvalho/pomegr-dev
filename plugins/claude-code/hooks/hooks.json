@@ -90,7 +90,7 @@
         ]
       },
       {
-        "matcher": "^mcp__(plugin_pomegr_pomegr|pomegr)__(add_task|get_task|list_tasks|update_task|remove_task|assign_task|unassign_task|complete_task|report_review|block_task|get_feature|create_feature|update_feature|delete_feature|get_task_inbox|reply_to_review)$",
+        "matcher": "^mcp__(plugin_pomegr_pomegr|pomegr)__(add_task|get_task|list_tasks|update_task|remove_task|assign_task|unassign_task|complete_task|report_review|block_task|get_feature|create_feature|update_feature|delete_feature|get_task_inbox|reply_to_review|submit_plan)$",
         "hooks": [
           {
             "type": "command",
